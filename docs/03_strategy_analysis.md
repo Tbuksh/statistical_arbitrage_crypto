@@ -36,13 +36,14 @@ Time-series momentum evaluates an asset's return history independently and uses 
 
 Cross-sectional momentum compares returns across multiple assets and ranks securities according to their relative performance.
 
-For asset \(i\), a simple momentum signal over a lookback period \(L\) can be represented as:
+For asset $$\(i\)$$, a simple momentum signal over a lookback period $$\(L\)$$ can be represented as:
 
+$$
 \[
 M_{i,t}^{(L)}=\frac{P_{i,t}}{P_{i,t-L}}-1
 \]
-
-where \(P_{i,t}\) represents the asset price at time \(t\).
+$$
+where $$\(P_{i,t}\)$$ represents the asset price at time $$\(t\)$$.
 
 A positive signal may indicate an opportunity to establish long exposure, while a negative signal may indicate short exposure or an alternative defensive position, subject to the instrument and portfolio construction rules.
 

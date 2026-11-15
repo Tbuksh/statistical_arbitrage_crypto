@@ -1,4 +1,4 @@
-1.4.7 Research Methodology Overview
+2 Research Methodology Overview
 
 This research adopts a systematic, empirical, and hypothesis-driven methodology to investigate momentum, mean-reversion, and blended statistical arbitrage strategies in cryptocurrency markets.
 
@@ -8,7 +8,7 @@ The primary objective is to identify potential return predictability, translate 
 
 The seven steps are summarized below.
 
-1.4.7.1 Step 1: Understand — Research Problem and Strategy Definition
+Step 1: Understand — Research Problem and Strategy Definition
 
 The first step establishes the research problem, economic motivation, hypotheses, and intended investment strategies.
 
@@ -22,7 +22,7 @@ The initial research framework defines the intended cryptocurrency investment un
 
 The hypotheses and research questions developed in Section 1.4 provide the foundation for subsequent empirical analysis.
 
-1.4.7.2 Step 2: Collect — Historical Cryptocurrency Market Data
+Step 2: Collect — Historical Cryptocurrency Market Data
 
 The second step involves collecting historical cryptocurrency market data required to investigate the proposed strategies.
 
@@ -36,7 +36,7 @@ Particular attention will be given to the reliability and consistency of observa
 
 The data collection process will also consider asset listing dates, exchange differences, missing observations, and potential survivorship bias.
 
-1.4.7.3 Step 3: Explore and Visualize — Exploratory Data Analysis
+Step 3: Explore and Visualize — Exploratory Data Analysis
 
 The third step involves exploratory data analysis (EDA) to understand the statistical characteristics of cryptocurrency market data.
 
@@ -48,7 +48,7 @@ The exploratory analysis may include return distributions, rolling volatility, a
 
 The objective is to understand the data and identify candidate relationships for subsequent testing rather than establish strategy profitability.
 
-1.4.7.4 Step 4: Clean and Transform — Data Preparation and Feature Engineering
+Step 4: Clean and Transform — Data Preparation and Feature Engineering
 
 The fourth step prepares the historical dataset for statistical modeling and systematic strategy development.
 
@@ -62,7 +62,7 @@ The research will use chronological data partitioning to separate model developm
 
 All features and trading signals will be constructed using information available at the relevant decision time to minimize look-ahead bias and data leakage.
 
-1.4.7.5 Step 5: Develop — Statistical Arbitrage Strategies and Portfolio Construction
+Step 5: Develop — Statistical Arbitrage Strategies and Portfolio Construction
 
 The fifth step develops systematic trading strategies based on the research hypotheses.
 
@@ -90,7 +90,7 @@ The research will investigate whether combining strategies with different return
 
 The exact trading rules, signal parameters, portfolio weights, and position-sizing assumptions will be specified in Chapter 2.
 
-1.4.7.6 Step 6: Validate — Backtesting and Strategy Validation
+Step 6: Validate — Backtesting and Strategy Validation
 
 The sixth step evaluates the proposed strategies using historical backtesting and out-of-sample validation.
 
@@ -106,7 +106,7 @@ Strategy development and parameter selection will be separated from the final ou
 
 Where feasible, robustness checks will examine alternative investment horizons, volatility regimes, and portfolio weighting assumptions.
 
-1.4.7.7 Step 7: Communicate and Visualize — Performance Evaluation and Research Findings
+Step 7: Communicate and Visualize — Performance Evaluation and Research Findings
 
 The final step involves presenting and interpreting the empirical findings.
 

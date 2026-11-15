@@ -1,7 +1,9 @@
+# Chapter 1 — Introduction and Research Framework
 
-Abstract:
 
-Statistical arbitrage is a class of quantitative trading strategies that uses statistical models, historical market data, and potentially predictable relationships in financial markets to identify investment opportunities. These strategies seek to exploit market inefficiencies and generate positive risk-adjusted returns, although their profitability depends on the persistence of trading signals, market conditions, transaction costs, and portfolio risk management.
+## Abstract
+
+Statistical arbitrage is a class of quantitative trading strategies that uses statistical models, historical market data, and potentially predictable relationships in financial markets to identify investment opportunities. These strategies seek to exploit market inefficiencies and generate potentially positive risk-adjusted returns, although their profitability depends on the persistence of trading signals, market conditions, transaction costs, and portfolio risk management.
 
 This research investigates statistical arbitrage strategies in cryptocurrency markets, focusing on momentum, reversal (mean reversion), and a blended approach to portfolio construction. Momentum strategies seek to capture the continuation of historical price trends, while mean-reversion strategies seek to identify temporary price movements or deviations from estimated relationships that may subsequently reverse.
 
@@ -9,9 +11,9 @@ The study will develop and evaluate momentum and mean-reversion strategies indep
 
 The primary objective is to determine whether these statistical trading patterns provide economically meaningful opportunities in cryptocurrency markets and whether a blended strategy offers measurable diversification and risk-adjusted performance benefits. The findings will be evaluated using historical backtesting, out-of-sample analysis, and established portfolio performance measures.
 
-1.1 Introduction to Statistical Arbitrage
+## 1.1 Introduction to Statistical Arbitrage
 
-Statistical arbitrage, commonly referred to as stat arb, is a class of quantitative investment strategies that uses statistical models, historical market data, and relationships between financial variables to identify potentially predictable patterns in asset prices, trading volumes, and returns. These strategies seek to exploit temporary market inefficiencies and statistical relationships that may provide opportunities to generate positive risk-adjusted returns.
+Statistical arbitrage, commonly referred to as stat arb, is a class of quantitative investment strategies that uses statistical models, historical market data, and relationships between financial variables to identify potentially predictable patterns in asset prices, trading volumes, and returns. These strategies seek to exploit temporary market inefficiencies and statistical relationships that may provide opportunities to generate potentially positive risk-adjusted returns.
 
 Unlike traditional arbitrage, which seeks to exploit price discrepancies between economically equivalent assets, statistical arbitrage relies on probabilistic relationships rather than guaranteed price convergence. Consequently, its profitability is uncertain and depends on the persistence of statistical signals, market conditions, transaction costs, execution quality, and portfolio risk management.
 
@@ -27,7 +29,7 @@ This research investigates momentum and mean-reversion strategies in cryptocurre
 
 The central research question is whether momentum and mean-reversion strategies provide economically meaningful trading opportunities in cryptocurrency markets and whether a blended approach delivers superior risk-adjusted performance after accounting for transaction costs and portfolio risk.
 
-1.2 Historical Development of Statistical Arbitrage
+## 1.2 Historical Development of Statistical Arbitrage
 
 The theoretical foundations of statistical arbitrage are closely related to developments in modern portfolio theory, asset pricing, market efficiency, and financial econometrics. Although statistical arbitrage emerged as a systematic trading practice during the 1980s, earlier academic research provided important frameworks for understanding financial returns, portfolio risk, diversification, and the possibility of predictable market behavior.
 
@@ -39,17 +41,17 @@ Fama (1970) formalized the Efficient Market Hypothesis (EMH), examining the exte
 
 These developments provided an important theoretical foundation for quantitative investment research. Statistical arbitrage investigates whether predictable return patterns or temporary market inefficiencies can exist despite market competition and whether such patterns can be exploited economically after accounting for trading costs and risk.
 
-1.2.1 Emergence and Evolution of Statistical Arbitrage
+### 1.2.1 Emergence and Evolution of Statistical Arbitrage
 
-The 1980s: Emergence of Systematic Statistical Trading**
+**The 1980s: Emergence of Systematic Statistical Trading**
 
-Statistical arbitrage emerged as a systematic trading approach during the 1980s, particularly through quantitative equity trading research at Morgan Stanley. A team led by Nunzio Tartaglia employed statistical methods and computerized trading systems to identify potential trading opportunities based on historical relationships between securities.
+Statistical arbitrage developed into a systematic trading approach during the 1980s, including quantitative equity trading research associated with Morgan Stanley. Early computerized approaches sought to identify trading opportunities from historical relationships between securities.
 
 One influential approach was pairs trading, which involved identifying securities whose historical prices tended to move together. When their relative-price relationship deviated from its historical behavior, a trader could establish offsetting long and short positions in anticipation of subsequent convergence.
 
 Unlike traditional arbitrage, these strategies did not guarantee convergence or profitability. Their success depended on the stability of the underlying statistical relationships, trading execution, and market conditions.
 
-The 1990s and 2000s: Expansion of Quantitative Strategies**
+**The 1990s and 2000s: Expansion of Quantitative Strategies**
 
 During the 1990s and 2000s, statistical arbitrage expanded beyond simple pairs trading into broader systematic investment approaches.
 
@@ -66,7 +68,7 @@ The development of multifactor asset-pricing models, including Fama and French (
 
 As systematic trading became more widely adopted, transaction costs, portfolio turnover, liquidity constraints, and competition became increasingly important considerations when evaluating whether statistically predictable patterns could generate economically meaningful returns.
 
-The 2010s Onward: Modern Quantitative Research**
+**The 2010s Onward: Modern Quantitative Research**
 
 From the 2010s onward, advances in computational power, data availability, and machine-learning methods expanded the range of techniques available to quantitative investment researchers.
 
@@ -78,7 +80,7 @@ However, greater model complexity does not eliminate the need for economically j
 
 In particular, models developed using historical financial data remain exposed to overfitting, changing market relationships, transaction costs, and unexpected market conditions.
 
-Relevance to Cryptocurrency Markets**
+**Relevance to Cryptocurrency Markets**
 
 The historical development of statistical arbitrage provides the foundation for investigating systematic trading strategies in cryptocurrency markets.
 
@@ -115,13 +117,13 @@ The primary focus of this research is the empirical evaluation of momentum and m
 
 Pairs trading and factor-based statistical arbitrage are included for conceptual comparison and may provide opportunities for future research.
 
-1.2.3 Momentum Strategy:
+### 1.2.3 Momentum Strategy
 
 Momentum is a systematic investment strategy based on the tendency of assets that have performed well over a specified historical period to continue performing well over a subsequent period, while assets with weaker historical performance may continue to underperform. This phenomenon is commonly referred to as return continuation.
 
 Momentum is an empirical relationship rather than a guaranteed property of financial markets. Its existence, strength, and economic profitability depend on the assets examined, investment horizon, market conditions, and trading costs.
 
-Economic Rationale
+**Economic Rationale**
 
 Several explanations have been proposed for the existence of momentum in financial markets.
 
@@ -133,7 +135,7 @@ Market frictions, including limited liquidity, information asymmetry, and tradin
 
 Momentum may also be associated with changing risk exposures rather than market inefficiency alone. Consequently, identifying historical return continuation does not establish its underlying economic cause.
 
-Types of Momentum
+**Types of Momentum**
 
 Two common approaches to measuring momentum are time-series momentum and cross-sectional momentum.
 
@@ -143,7 +145,7 @@ Cross-sectional momentum compares the historical performance of multiple assets 
 
 The distinction is important because time-series momentum evaluates the direction of an individual asset's historical performance, while cross-sectional momentum evaluates its relative performance against other assets.
 
-Investment Horizons
+**Investment Horizons**
 
 Momentum depends on the time horizon used to measure historical returns and evaluate subsequent performance.
 
@@ -153,7 +155,7 @@ Intermediate and longer investment horizons may exhibit more persistent trends, 
 
 Therefore, momentum should not be assumed to exist uniformly across all investment horizons.
 
-Momentum in Cryptocurrency Markets
+**Momentum in Cryptocurrency Markets**
 
 Cryptocurrency markets provide an interesting setting for momentum research because they operate continuously and exhibit substantial variation in volatility, liquidity, investor participation, and trading activity.
 
@@ -161,35 +163,35 @@ Liu and Tsyvinski (2021) provide empirical evidence of time-series momentum and 
 
 This suggests that historical returns and market activity may contain information relevant to future cryptocurrency returns. However, the findings do not establish that every cryptocurrency, investment horizon, or momentum strategy will generate profitable trading opportunities.
 
-Potential Sources of Momentum Signals
+**Potential Sources of Momentum Signals**
 
 The Wall Street Quants project guidelines identify five areas for investigating momentum:
 
-Investment horizon: Examine whether return continuation exists over different historical lookback and holding periods.
+**Investment horizon:** Examine whether return continuation exists over different historical lookback and holding periods.
 
-New information and trading activity: Investigate whether elevated trading volume or investor attention strengthens momentum.
+**New information and trading activity:** Investigate whether elevated trading volume or investor attention strengthens momentum.
 
-Seasonality: Examine whether return continuation differs across weekdays, weekends, or other recurring trading periods.
+**Seasonality:** Examine whether return continuation differs across weekdays, weekends, or other recurring trading periods.
 
-Investment themes: Investigate whether cryptocurrencies sharing similar market characteristics or investment themes exhibit related momentum behavior.
+**Investment themes:** Investigate whether cryptocurrencies sharing similar market characteristics or investment themes exhibit related momentum behavior.
 
-Technical trading activity: Examine whether recurring trading schedules, portfolio rebalancing, or other systematic market activity contributes to predictable price movements.
+**Technical trading activity:** Examine whether recurring trading schedules, portfolio rebalancing, or other systematic market activity contributes to predictable price movements.
 
 These areas provide possible research directions rather than established sources of profitability.
 
-Limitations
+**Limitations**
 
 Momentum strategies are exposed to several risks, including sudden trend reversals, momentum crashes, changing volatility, transaction costs, and excessive portfolio turnover.
 
 A strategy may exhibit statistically significant return predictability but fail to generate positive net returns after accounting for realistic execution costs.
 
-Relevance to This Research
+**Relevance to This Research**
 
 Momentum represents the first standalone strategy examined in this study. The research will investigate whether historical cryptocurrency returns and selected market characteristics contain economically meaningful information about subsequent returns.
 
 The resulting momentum strategy will provide one benchmark against which the mean-reversion and blended strategies can be evaluated.
 
-1.2.4 Mean-Reversion (Reversal) Strategy
+### 1.2.4 Mean-Reversion (Reversal) Strategy
 
 Mean reversion is a systematic trading approach based on the hypothesis that certain financial variables or relative-price relationships tend to return toward an estimated reference level following temporary deviations.
 
@@ -199,7 +201,7 @@ Although the terms are closely related, they are not identical. Return reversal 
 
 A reversal strategy may therefore be based on recent returns without requiring the underlying asset price itself to be stationary.
 
-Economic Rationale
+**Economic Rationale**
 
 Several mechanisms may contribute to return reversals.
 
@@ -211,17 +213,17 @@ Forced liquidations, market dislocations, and short-term trading pressures can c
 
 However, not every substantial price movement represents a temporary dislocation. Some movements reflect permanent changes in information, expectations, or fundamental economic conditions.
 
-Types of Mean-Reversion Strategies
+**Types of Mean-Reversion Strategies**
 
 Mean-reversion and reversal strategies can be implemented through several approaches.
 
-1. Short-Term Return Reversal
+**1. Short-Term Return Reversal**
 
 This approach investigates whether assets experiencing unusually strong recent gains subsequently underperform, while assets experiencing unusually large declines subsequently recover.
 
 Historical returns may be used to identify potential reversal signals over selected investment horizons.
 
-2. Range-Based Mean Reversion
+**2. Range-Based Mean Reversion**
 
 This approach evaluates whether asset prices or other variables fluctuate around an estimated reference level, such as a moving average.
 
@@ -229,7 +231,7 @@ Trading signals may be generated when the variable deviates substantially from t
 
 However, the validity of the reference level must be tested, particularly in markets experiencing persistent trends or structural changes.
 
-3. Pairs Trading
+**3. Pairs Trading**
 
 Pairs trading examines the relative-price relationship between two assets.
 
@@ -239,27 +241,27 @@ Potential techniques include spread analysis, hedge-ratio estimation, cointegrat
 
 High return correlation alone does not establish that two asset prices have a stable long-run equilibrium relationship.
 
-4. Basket or Relative-Value Mean Reversion
+**4. Basket or Relative-Value Mean Reversion**
 
 This approach extends the pairs-trading concept to groups of related assets.
 
 Rather than examining a single pair, the strategy investigates whether an individual asset or subset of assets deviates from a broader portfolio, basket, or statistical relationship.
 
-Potential Sources of Reversal Signals
+**Potential Sources of Reversal Signals**
 
 The Wall Street Quants project guidelines emphasize four research areas:
 
-Investment horizon: Investigate whether reversal is more pronounced over shorter holding periods.
+**Investment horizon:** Investigate whether reversal is more pronounced over shorter holding periods.
 
-Uninformed or liquidity-driven trading: Examine whether temporary trading pressure is followed by subsequent price corrections.
+**Uninformed or liquidity-driven trading:** Examine whether temporary trading pressure is followed by subsequent price corrections.
 
-Correlation and relative-value relationships: Investigate whether deviations between related cryptocurrency assets or baskets subsequently converge.
+**Correlation and relative-value relationships:** Investigate whether deviations between related cryptocurrency assets or baskets subsequently converge.
 
-Macroeconomic conditions: Examine whether heightened volatility or market dislocations affect the frequency and magnitude of reversals.
+**Macroeconomic conditions:** Examine whether heightened volatility or market dislocations affect the frequency and magnitude of reversals.
 
 These relationships must be evaluated empirically rather than treated as universal characteristics of cryptocurrency markets.
 
-Limitations
+**Limitations**
 
 Mean-reversion strategies are particularly exposed to persistent price trends, structural breaks, unstable equilibrium relationships, and changing liquidity conditions.
 
@@ -267,7 +269,7 @@ An apparent price dislocation may represent a permanent repricing rather than a 
 
 Frequent trading may also produce substantial transaction costs, while short positions can introduce financing, borrowing, and execution risks.
 
-Relevance to This Research
+**Relevance to This Research**
 
 Mean reversion represents the second standalone strategy examined in this study.
 
@@ -275,7 +277,7 @@ The research will investigate whether historical cryptocurrency price movements 
 
 The resulting strategy will be evaluated independently before being considered for inclusion in a blended portfolio.
 
-1.2.5 Blended Statistical Arbitrage Strategies and Portfolio Construction
+### 1.2.5 Blended Statistical Arbitrage Strategies and Portfolio Construction
 
 A blended statistical arbitrage strategy combines multiple trading signals or investment strategies within a common portfolio-construction framework.
 
@@ -283,7 +285,7 @@ Rather than relying exclusively on a single return-prediction relationship, a bl
 
 The primary motivation is diversification. Combining strategies with different return patterns may reduce overall portfolio volatility and improve risk-adjusted performance, provided the strategies have sufficiently distinct risk exposures and retain economically meaningful expected returns.
 
-Economic Rationale
+**Economic Rationale**
 
 Momentum and mean reversion represent different hypotheses about the behavior of asset returns.
 
@@ -297,7 +299,7 @@ Consequently, combining momentum and mean-reversion strategies may provide diver
 
 However, momentum and mean-reversion strategies are not automatically negatively correlated, and combining them does not guarantee improved performance.
 
-Portfolio Diversification and Strategy Correlation
+**Portfolio Diversification and Strategy Correlation**
 
 Modern portfolio theory provides the foundation for understanding how diversification can influence portfolio risk.
 
@@ -309,39 +311,39 @@ If momentum and mean-reversion strategies produce sufficiently different return 
 
 The potential diversification benefit depends on the volatility, expected returns, and correlation of the constituent strategies.
 
-Portfolio Weighting Approaches
+**Portfolio Weighting Approaches**
 
 Several approaches may be considered when constructing a blended portfolio.
 
-Equal Capital Weighting: Allocates the same proportion of capital to each strategy. This provides a transparent benchmark but does not necessarily produce equal risk contributions.
+**Equal Capital Weighting:** Allocates the same proportion of capital to each strategy. This provides a transparent benchmark but does not necessarily produce equal risk contributions.
 
-Volatility-Based Weighting: Adjusts strategy allocations according to their estimated volatility, potentially reducing the dominance of higher-volatility strategies.
+**Volatility-Based Weighting:** Adjusts strategy allocations according to their estimated volatility, potentially reducing the dominance of higher-volatility strategies.
 
-Risk-Based Portfolio Construction: Considers the covariance between strategy returns and their contributions to overall portfolio risk.
+**Risk-Based Portfolio Construction:** Considers the covariance between strategy returns and their contributions to overall portfolio risk.
 
-Risk-Adjusted Performance Weighting: May allocate greater exposure to strategies with stronger estimated risk-adjusted returns, subject to estimation uncertainty and portfolio constraints.
+**Risk-Adjusted Performance Weighting:** May allocate greater exposure to strategies with stronger estimated risk-adjusted returns, subject to estimation uncertainty and portfolio constraints.
 
 More sophisticated optimization approaches may also be considered, although they can introduce additional estimation risk and model complexity.
 
-Portfolio Construction Considerations
+**Portfolio Construction Considerations**
 
 The economic viability of a blended strategy depends on several factors:
 
-Correlation between momentum and mean-reversion returns
+- Correlation between momentum and mean-reversion returns
 
-Individual strategy volatility and expected returns
+- Individual strategy volatility and expected returns
 
-Portfolio exposure and concentration
+- Portfolio exposure and concentration
 
-Transaction costs and turnover
+- Transaction costs and turnover
 
-Stability of strategy relationships across market conditions
+- Stability of strategy relationships across market conditions
 
-Sensitivity to portfolio weighting assumptions
+- Sensitivity to portfolio weighting assumptions
 
 A blended strategy may underperform a standalone strategy if diversification benefits are insufficient, one component generates persistent losses, or additional trading costs offset the reduction in portfolio risk.
 
-Relevance to This Research
+**Relevance to This Research**
 
 The blended portfolio represents the central extension of this research beyond the standalone momentum and mean-reversion strategies.
 
@@ -457,13 +459,13 @@ The study will use historical market data, systematic signal construction, reali
 
 The final conclusions will depend on empirical evidence rather than assumptions about cryptocurrency market inefficiency.
 
-1.4 Research Framework and Hypotheses
+## 1.4 Research Framework and Hypotheses
 
 This section presents the motivation, objectives, supporting literature, hypotheses, assumptions, and research questions guiding the empirical investigation of statistical arbitrage strategies in cryptocurrency markets.
 
 The study focuses on momentum and mean-reversion strategies, followed by an evaluation of whether combining these approaches into a blended portfolio can improve risk-adjusted investment performance.
 
-1.4.1 Research Motivation
+### 1.4.1 Research Motivation
 
 Statistical arbitrage is an established approach in quantitative investment management that seeks to identify predictable patterns in financial market returns through statistical analysis and systematic trading strategies.
 
@@ -481,31 +483,31 @@ If their returns are not perfectly correlated, combining these strategies may pr
 
 This research is therefore motivated by two related objectives: identifying economically meaningful momentum and reversal patterns in cryptocurrency markets and determining whether combining these strategies improves portfolio-level risk-adjusted performance.
 
-1.4.2 Research Objectives
+### 1.4.2 Research Objectives
 
 The primary objective of this research is to investigate the empirical performance of momentum and mean-reversion statistical arbitrage strategies in cryptocurrency markets and evaluate whether combining them into a blended portfolio improves risk-adjusted returns.
 
 The specific research objectives are:
 
-Identify return predictability: Investigate whether historical cryptocurrency prices, returns, and trading activity contain statistically meaningful momentum or reversal signals.
+- **Identify return predictability:** Investigate whether historical cryptocurrency prices, returns, and trading activity contain statistically meaningful momentum or reversal signals.
 
-Develop standalone strategies: Construct systematic momentum and mean-reversion strategies using clearly defined trading signals and investment rules.
+- **Develop standalone strategies:** Construct systematic momentum and mean-reversion strategies using clearly defined trading signals and investment rules.
 
-Evaluate economic profitability: Assess whether the standalone strategies generate economically meaningful returns after accounting for transaction costs and portfolio risk.
+- **Evaluate economic profitability:** Assess whether the standalone strategies generate economically meaningful returns after accounting for transaction costs and portfolio risk.
 
-Investigate portfolio diversification: Examine the relationship between momentum and mean-reversion strategy returns and determine whether combining them provides diversification benefits.
+- **Investigate portfolio diversification:** Examine the relationship between momentum and mean-reversion strategy returns and determine whether combining them provides diversification benefits.
 
-Evaluate blended portfolio performance: Compare the net risk-adjusted performance of the blended portfolio with the standalone strategies.
+- **Evaluate blended portfolio performance:** Compare the net risk-adjusted performance of the blended portfolio with the standalone strategies.
 
-Assess robustness: Investigate whether strategy performance remains reasonably stable across investment horizons, market conditions, and out-of-sample observations.
+- **Assess robustness:** Investigate whether strategy performance remains reasonably stable across investment horizons, market conditions, and out-of-sample observations.
 
 The research is intended to provide an empirical comparison of the strategies rather than establish in advance that one approach is superior.
 
-1.4.3 Research Literature Review
+### 1.4.3 Research Literature Review
 
 The literature supporting this research can be organized into three broad areas: modern portfolio theory and market efficiency, statistical return predictability, and cryptocurrency-specific momentum and reversal research.
 
-Modern Portfolio Theory and Market Efficiency
+**Modern Portfolio Theory and Market Efficiency**
 
 Markowitz (1952) established the importance of diversification and the relationship between expected portfolio returns, risk, and asset-return correlations.
 
@@ -517,7 +519,7 @@ Fama and French (1993) extended asset-pricing research by identifying common ris
 
 Together, these studies provide a foundation for understanding portfolio construction, systematic risk, and the evaluation of trading-strategy performance.
 
-Cryptocurrency Return Predictability
+**Cryptocurrency Return Predictability**
 
 Liu and Tsyvinski (2021) investigated the risks and returns of cryptocurrencies and documented evidence of time-series momentum and investor-attention-related return predictability.
 
@@ -527,7 +529,7 @@ Dobrynskaya (2023), Zaremba et al. (2021), and Wen et al. (2022) are included in
 
 These studies will be critically reviewed to establish their precise methodologies, findings, limitations, and implications for the proposed strategies.
 
-Momentum, Reversal, and Portfolio Diversification
+**Momentum, Reversal, and Portfolio Diversification**
 
 Momentum and reversal research examines whether historical returns contain information about subsequent price movements.
 
@@ -539,17 +541,17 @@ However, a reduction in portfolio volatility does not necessarily imply an impro
 
 The blended strategy therefore requires independent empirical evaluation rather than relying solely on theoretical diversification arguments.
 
-Research Gap
+**Research Gap**
 
 The research seeks to contribute a consistent empirical comparison of momentum, mean reversion, and a blended portfolio within the same cryptocurrency universe, historical sample, transaction-cost framework, and performance-evaluation methodology.
 
 This is the intended contribution of the study. Whether it represents a novel gap in the published literature will be assessed after completing the critical literature review.
 
-1.4.4 Research Hypotheses and Blended Statistical Arbitrage Strategy
+### 1.4.4 Research Hypotheses and Blended Statistical Arbitrage Strategy
 
 The study develops three primary hypotheses corresponding to the momentum strategy, mean-reversion strategy, and blended portfolio.
 
-Hypothesis 1 — Momentum Return Predictability
+**Hypothesis 1 — Momentum Return Predictability**
 
 Historical cryptocurrency returns contain information that can be used to predict subsequent returns over selected investment horizons.
 
@@ -557,7 +559,7 @@ H0₁: The proposed momentum signals do not demonstrate statistically meaningful
 
 H1₁: At least one prespecified momentum signal demonstrates statistically meaningful return predictability.
 
-Hypothesis 2 — Mean-Reversion Return Predictability
+**Hypothesis 2 — Mean-Reversion Return Predictability**
 
 Selected cryptocurrency returns or relative-price relationships exhibit reversal behavior over specified investment horizons.
 
@@ -565,7 +567,7 @@ H0₂: The proposed mean-reversion signals do not demonstrate statistically mean
 
 H1₂: At least one prespecified mean-reversion signal demonstrates statistically meaningful return predictability.
 
-Hypothesis 3 — Blended Portfolio Performance
+**Hypothesis 3 — Blended Portfolio Performance**
 
 Combining momentum and mean-reversion strategies into a blended portfolio improves net risk-adjusted performance relative to the standalone strategies.
 
@@ -579,9 +581,9 @@ The comparison will consider net returns, volatility, Sharpe ratios, maximum dra
 
 The research will also investigate whether differences in strategy correlations and market conditions help explain the observed performance.
 
-The exact signal specifications, portfolio weights, statistical tests, and validation procedures will be established in Chapter 2 before final out-of-sample evaluation.
+The methodological framework is described in Chapter 2; strategy specifications and portfolio weights are developed in Chapter 3, backtesting and validation procedures in Chapter 4, and performance evaluation in Chapter 5.
 
-1.4.5 Key Assumptions and Limitations
+### 1.4.5 Key Assumptions and Limitations
 
 The research relies on historical cryptocurrency market data and statistical models to investigate potential return predictability.
 
@@ -591,7 +593,7 @@ The analysis assumes that historical observations are sufficiently reliable for 
 
 These assumptions do not imply that historical trading relationships will persist in future market conditions.
 
-1.4.5.1 Model Limitations
+#### 1.4.5.1 Model Limitations
 
 Statistical trading models are exposed to estimation uncertainty, overfitting, data leakage, and changes in market relationships.
 
@@ -605,7 +607,7 @@ The research will therefore distinguish in-sample model development from out-of-
 
 Historical backtesting will be used to assess the proposed strategies, but backtested returns will not be interpreted as guaranteed future investment outcomes.
 
-1.4.5.2 Literature Limitations
+#### 1.4.5.2 Literature Limitations
 
 Academic findings are often dependent on the markets, datasets, investment horizons, and methodologies examined.
 
@@ -619,7 +621,7 @@ The literature review will therefore distinguish established empirical findings 
 
 The research will not claim a unique contribution or universal strategy profitability without supporting evidence.
 
-1.4.5.3 Economic and Macroeconomic Conditions
+#### 1.4.5.3 Economic and Macroeconomic Conditions
 
 Cryptocurrency markets are influenced by broader financial conditions, investor risk appetite, liquidity, regulatory developments, and changes in market participation.
 
@@ -633,27 +635,27 @@ Consequently, strategy performance will be examined across different market cond
 
 The study will also consider the effects of trading costs and execution assumptions on the economic interpretation of the results.
 
-1.4.6 Research Questions
+### 1.4.6 Research Questions
 
 The research is organized around five questions.
 
-RQ1 — Momentum Predictability
+**RQ1 — Momentum Predictability**
 
 To what extent do historical cryptocurrency returns and selected market-activity variables predict subsequent returns through momentum effects across different investment horizons?
 
-RQ2 — Mean-Reversion Predictability
+**RQ2 — Mean-Reversion Predictability**
 
 To what extent do cryptocurrency returns or selected relative-price relationships exhibit statistically meaningful reversal behavior across different investment horizons?
 
-RQ3 — Standalone Strategy Profitability
+**RQ3 — Standalone Strategy Profitability**
 
 Do systematic momentum and mean-reversion strategies generate economically meaningful net returns and risk-adjusted performance after accounting for transaction costs and portfolio risk?
 
-RQ4 — Blended Portfolio Performance
+**RQ4 — Blended Portfolio Performance**
 
 Does a blended portfolio combining momentum and mean-reversion strategies achieve superior net risk-adjusted performance relative to the standalone strategies?
 
-RQ5 — Robustness Across Market Conditions
+**RQ5 — Robustness Across Market Conditions**
 
 How do the momentum, mean-reversion, and blended strategies perform across different volatility regimes, liquidity conditions, and out-of-sample periods?
 
@@ -661,8 +663,15 @@ Together, these research questions establish a framework for evaluating return p
 
 The subsequent chapters will define the data, statistical methods, trading rules, portfolio construction, backtesting procedures, and performance measures required to answer these questions.
 
+## 1.5 Research Methodology Overview
 
+The research follows a seven-step quantitative research process: understand the problem and define hypotheses; collect historical cryptocurrency data; explore and visualize the data; clean and transform observations; develop systematic trading strategies; validate them through backtesting; and communicate the empirical findings. The process is designed to separate the discovery of potential statistical relationships from the evaluation of economically meaningful trading performance.
 
+Chapter 2 explains the seven-step methodology and its data-quality and validation principles. Chapter 3 specifies the momentum, mean-reversion, and blended portfolio strategies. Chapter 4 presents the backtesting framework, including execution assumptions, transaction costs, and chronological validation. Chapter 5 evaluates returns, risk, robustness, and the research hypotheses.
+
+## 1.6 Organization of the Research
+
+This report consists of five chapters. Chapter 1 introduces statistical arbitrage, its historical development, the cryptocurrency research setting, the literature foundation, and the research hypotheses and questions. Chapter 2 describes the research methodology. Chapter 3 develops the strategy and portfolio-construction framework. Chapter 4 specifies the backtesting and validation procedures. Chapter 5 presents the performance-evaluation framework and, when the empirical analysis is complete, the findings and conclusions. The supporting bibliography is maintained separately in `docs/references.md`.
 
 
 

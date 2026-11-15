@@ -1,403 +1,219 @@
 # Chapter 3 — Strategy Research, Signal Development, and Portfolio Construction
 
-**Research status:** Strategy design and methodological specification. Empirical findings will be added after implementation and validation.
+> **Research status:** Strategy design and methodological specification. Signal parameters and empirical results remain subject to development-period testing.
 
 ## 3.1 Introduction
 
-Statistical arbitrage is a systematic investment approach that seeks to identify potentially predictable relationships in financial market data and translate those relationships into trading decisions. Unlike traditional arbitrage, statistical arbitrage does not generally rely on guaranteed price convergence. Instead, it uses probabilistic relationships that may or may not persist under changing market conditions.
+Statistical arbitrage is a systematic investment approach that seeks to identify potentially predictable relationships in financial market data and translate them into trading decisions. Unlike traditional arbitrage, it relies on probabilistic relationships rather than guaranteed convergence. This research investigates momentum and mean-reversion strategies in cryptocurrency markets and examines whether combining them into a blended portfolio improves risk-adjusted performance.
 
-This research investigates momentum and mean-reversion strategies in cryptocurrency markets and examines whether combining these approaches into a blended portfolio can improve risk-adjusted performance.
-
-The research considers three principal strategy configurations:
-
-1. Momentum-based trading.
-2. Mean-reversion-based trading.
-3. A blended portfolio combining momentum and mean-reversion strategies.
-
-Each strategy will be developed using historical market information, economically motivated hypotheses, and predefined trading rules. The resulting signals will be evaluated using the backtesting framework described in Chapter 4.
-
-The principal objective is not simply to identify strategies with positive historical returns, but to investigate whether their performance remains economically meaningful after accounting for trading costs, portfolio exposure, and changes in market conditions.
+Three configurations will be examined: standalone momentum, standalone mean reversion, and a blended portfolio. Each strategy will be specified using an economic rationale, historical information, predefined trading rules, and explicit position-construction assumptions. Their profitability will be evaluated only after applying the consistent backtesting and validation procedures in Chapter 4.
 
 ## 3.2 Momentum Strategy
 
 ### 3.2.1 Economic Rationale and Return Continuation
 
-Momentum refers to the tendency of an asset's historical price movement to continue over a subsequent investment horizon.
-
-The economic motivation for momentum includes gradual information diffusion, delayed investor reactions, behavioral underreaction, and persistent investment flows.
-
-In cryptocurrency markets, changes in trading activity, market participation, and investor sentiment may contribute to temporary return continuation.
-
-However, momentum is not expected to exist uniformly across all cryptocurrencies or investment horizons. Its effectiveness may depend on market conditions, asset liquidity, volatility, and transaction costs.
+Momentum refers to the tendency of an asset's historical price movement to continue over a subsequent investment horizon. Possible explanations include gradual information diffusion, investor underreaction, herding, and persistent investment flows. In cryptocurrency markets, changes in investor attention and trading activity may contribute to return continuation. Momentum is not assumed to exist uniformly across assets, horizons, or market conditions.
 
 ### 3.2.2 Time-Series and Cross-Sectional Momentum
 
-Time-series momentum evaluates an asset's return history independently and uses historical performance to determine its directional trading signal.
-
-Cross-sectional momentum compares returns across multiple assets and ranks securities according to their relative performance.
-
-For asset $$\(i\)$$, a simple momentum signal over a lookback period $$\(L\)$$ can be represented as:
+Time-series momentum evaluates an asset relative to its own historical performance. Cross-sectional momentum ranks assets relative to other assets in an eligible investment universe. For asset $i$, a simple lookback return is:
 
 $$
-\[
-M_{i,t}^{(L)}=\frac{P_{i,t}}{P_{i,t-L}}-1
-\]
+M_{i,t}^{(L)} = \frac{P_{i,t}}{P_{i,t-L}} - 1
 $$
-where $$\(P_{i,t}\)$$ represents the asset price at time $$\(t\)$$.
 
-A positive signal may indicate an opportunity to establish long exposure, while a negative signal may indicate short exposure or an alternative defensive position, subject to the instrument and portfolio construction rules.
-
-This formulation provides an initial research baseline. More sophisticated signals will be considered only where economically justified.
+where $P_{i,t}$ is the observed asset price at time $t$ and $L$ is the lookback length. Positive or negative values may inform directional positions, but the final rule must specify whether shorting is permitted, the decision threshold, and position size. Cross-sectional ranking requires an explicitly defined, point-in-time eligible universe.
 
 ### 3.2.3 Investment Horizons and Holding Periods
 
-The Wall Street Quants course identifies investment horizon as an important dimension of momentum research, suggesting that longer horizons may be more favorable for return continuation.
-
-The research will investigate whether momentum signals differ across selected lookback and holding periods.
-
-The precise horizons will be selected using the development sample and documented before final out-of-sample testing.
-
-The analysis will distinguish the historical window used to construct a signal from the period over which the resulting position is held.
+The course identifies investment horizon as a central momentum research dimension. The study will distinguish the lookback period used to construct a signal from the subsequent holding period. Candidate horizons will be assessed using development data, and the final set will be frozen before out-of-sample testing. Momentum may differ substantially across short, intermediate, and longer horizons.
 
 ### 3.2.4 Trading Activity and New Information
 
-Momentum may become more pronounced during periods of increased market activity or when new information is incorporated gradually into prices.
+Momentum may be more pronounced during periods of elevated market activity or when information is incorporated gradually into prices. Historical volume and relative activity will be examined as potential conditioning variables. An illustrative measure is:
 
-Trading volume and changes in trading activity will be considered as potential conditioning variables.
+$$
+A_{i,t} = \frac{V_{i,t}}{\overline{V}_{i,t,L}}
+$$
 
-A volume-based activity measure may be defined as:
-
-\[
-A_{i,t}=\frac{V_{i,t}}{\overline{V}_{i,t,L}}
-\]
-
-where \(V_{i,t}\) represents observed trading volume and the denominator represents average volume over a historical lookback window.
-
-This measure can help investigate whether momentum differs between relatively active and inactive market periods.
-
-Trading volume is only a proxy for market activity; it does not directly identify the arrival of economically meaningful information.
+where $V_{i,t}$ is observed trading volume and $\overline{V}_{i,t,L}$ is the average volume over a specified historical window. The measure is a proxy for activity, not direct evidence of new information or informed trading. If the signal is formed at the end of period $t$, its first eligible return is in a subsequent period.
 
 ### 3.2.5 Seasonality and Cryptocurrency Trading Patterns
 
-Cryptocurrency markets generally trade continuously, creating opportunities to examine calendar and trading-session effects.
-
-The research may investigate differences between weekday and weekend behavior and, where appropriate, intraday trading periods.
-
-Potential explanations include changes in institutional participation, liquidity, and trading activity.
-
-Daily price data can support weekday and weekend analysis, but intraday trading-session hypotheses require sufficiently granular observations.
+Cryptocurrency spot markets generally operate continuously. The research may investigate weekday/weekend differences and, if suitable intraday data are available, trading-session effects. Daily data can support calendar-day comparisons but cannot establish intraday patterns. Any observed seasonality must be interpreted cautiously in light of multiple testing and changes in market participation.
 
 ### 3.2.6 Investment Themes and Cryptocurrency Groups
 
-Cryptocurrencies can be grouped according to observable characteristics such as market capitalization, liquidity, or economic function.
-
-The research may investigate whether assets within a common investment theme exhibit related momentum patterns.
-
-Any grouping method must be defined using information available at the time of portfolio formation to avoid introducing hindsight bias.
+Cryptocurrencies may be grouped by contemporaneously observable attributes such as market capitalization, liquidity, or economic function. The research may investigate whether groups exhibit related momentum patterns. Group definitions must be available at portfolio formation and should not be reconstructed using future classifications.
 
 ### 3.2.7 Technical and Mechanical Trading Patterns
 
-Mechanical trading flows, including systematic rebalancing and institutional execution schedules, may contribute to temporary return predictability.
-
-The course identifies these effects as potential research opportunities.
-
-However, the existence of such flows cannot be inferred from price movements alone. Any hypothesis involving institutional execution behavior would require supporting evidence.
-
-Consequently, this research will treat mechanical-flow explanations as exploratory unless appropriate data become available.
+Mechanical execution and portfolio rebalancing flows may influence short-term returns. The course identifies such effects as potential research directions. However, price and volume alone do not establish institutional execution behavior. Claims about particular flow mechanisms will be treated as exploratory unless supported by appropriate evidence.
 
 ### 3.2.8 Momentum Signal Generation and Position Construction
 
-Momentum signals will be translated into trading positions using predefined rules.
+A simple illustrative time-series signal is:
 
-The research will distinguish between signal generation, position direction, position size, and portfolio weighting.
-
-A simple directional signal can be expressed as:
-
-\[
-S_{i,t}^{M}=
+$$
+S_{i,t}^{M} =
 \begin{cases}
-+1 & M_{i,t}^{(L)}>0\\
--1 & M_{i,t}^{(L)}<0\\
-0 & \text{otherwise}
++1, & M_{i,t}^{(L)} > 0,\\
+-1, & M_{i,t}^{(L)} < 0,\\
+0, & \text{otherwise}.
 \end{cases}
-\]
+$$
 
-This is an illustrative baseline rather than a finalized trading specification.
-
-The implementation will determine whether short positions are permitted, whether signal thresholds are required, and how positions are allocated across assets.
+This is a baseline definition, not a finalized trading rule. The implementation will separately specify signal thresholds, asset eligibility, long/short feasibility, weighting, rebalancing frequency, and how conflicting signals are resolved. All estimated features will use information available at the decision time.
 
 ### 3.2.9 Momentum Strategy Assumptions and Limitations
 
-The momentum hypothesis assumes that historical price behavior contains information relevant to future returns.
-
-Potential limitations include abrupt trend reversals, changing market regimes, high portfolio turnover, liquidity constraints, and execution costs.
-
-Momentum performance may also be sensitive to lookback windows, holding periods, and portfolio construction choices.
-
-These limitations will be evaluated empirically rather than assumed to invalidate or support the strategy.
+Momentum can fail during abrupt trend reversals and regime shifts. Trading costs, turnover, liquidity, crowded positioning, and parameter sensitivity may erode gross performance. Statistical predictability does not necessarily imply positive net returns. These limitations will be examined through the backtesting and evaluation framework.
 
 ## 3.3 Mean-Reversion and Reversal Strategy
 
 ### 3.3.1 Economic Rationale and Return Reversal
 
-Mean reversion refers to the tendency of asset returns or relative prices to reverse following temporary deviations.
-
-Potential economic explanations include liquidity-driven trading, short-term overreaction, temporary price pressure, and the subsequent adjustment of market prices.
-
-Unlike momentum, reversal strategies generally anticipate that recent price movements will partially reverse rather than continue.
-
-However, a large price movement does not necessarily represent a temporary dislocation. It may reflect permanent information or a structural change in market valuation.
+Reversal describes the tendency for recent returns to be followed by movements in the opposite direction. Mean reversion more specifically refers to a variable or relationship returning toward an estimated reference level. Possible mechanisms include temporary liquidity pressure, overreaction, and subsequent price correction. Not every large movement is temporary; it may instead reflect permanent repricing.
 
 ### 3.3.2 Short-Term Reversal and Investment Horizons
 
-The course suggests that shorter investment horizons may be more favorable for reversal.
+The course emphasizes short-horizon reversal as a research direction. A simple contrarian score based on the lookback return is:
 
-A simple reversal signal can be defined as the negative of a historical return:
+$$
+R_{i,t}^{(L)} = -\left(\frac{P_{i,t}}{P_{i,t-L}} - 1\right)
+$$
 
-\[
-R_{i,t}^{(L)}=-\left(\frac{P_{i,t}}{P_{i,t-L}}-1\right)
-\]
-
-Under this approach, recent positive returns generate negative reversal signals, while recent negative returns generate positive reversal signals.
-
-The research will examine whether this relationship is present across selected cryptocurrencies and investment horizons.
-
-The analysis will distinguish statistically observable reversal from economically tradable opportunities.
+A positive score follows a negative historical return and vice versa. Whether the relationship is predictive and tradable will be determined empirically. Lookback and holding horizons will be defined separately.
 
 ### 3.3.3 Uninformed Trading and Liquidity-Driven Price Movements
 
-Uninformed trading refers to transactions motivated primarily by liquidity requirements rather than new information about fundamental value.
-
-Such trading may create temporary price pressure that subsequently reverses.
-
-The course suggests investigating reversal under conditions of relatively limited information activity.
-
-Historical trading volume and price movements may provide partial indicators of trading conditions, but they cannot reliably distinguish informed from uninformed investors on their own.
-
-The research will therefore avoid interpreting volume-based signals as direct measures of investor information.
+Liquidity-motivated transactions may produce temporary price pressure followed by reversal. The course suggests exploring reversal in settings with limited information arrival. Volume and returns can indicate market activity but cannot reliably identify informed versus uninformed traders. The research will not equate low volume with an absence of information.
 
 ### 3.3.4 Liquidation Events and Temporary Market Dislocations
 
-Cryptocurrency markets may experience forced liquidations and abrupt changes in market liquidity.
-
-These events can produce large price movements and potential subsequent reversals.
-
-The course identifies liquidation-related market dislocations as a possible reversal research direction.
-
-Testing this mechanism directly would require suitable liquidation, derivatives, or market microstructure data.
-
-Where these data are unavailable, the research may examine observable volatility and return dislocations without claiming that they were caused by forced liquidations.
+Forced liquidations and abrupt liquidity changes may generate sharp cryptocurrency price movements. Direct testing of liquidation-driven reversal would require suitable liquidation or derivatives data. Without those inputs, large return or volatility dislocations may be studied descriptively, but their causes will not be asserted.
 
 ### 3.3.5 Relative-Value Trading — Correlated Pairs and Baskets
 
-Relative-value strategies investigate relationships between two or more assets.
+Pairs trading investigates deviations from an estimated relationship between two assets. An illustrative spread is:
 
-Pairs trading is a common example in which a trader identifies deviations from an estimated relationship between two securities and establishes offsetting positions in anticipation of convergence.
+$$
+Z_t = P_{A,t} - \beta P_{B,t}
+$$
 
-For two assets, a simple spread representation is:
+where $\beta$ is an estimated hedge ratio. A standardized spread can be defined as:
 
-\[
-Z_t=P_{A,t}-\beta P_{B,t}
-\]
+$$
+z_t = \frac{Z_t - \mu_{Z,t}}{\sigma_{Z,t}}
+$$
 
-where \(\beta\) represents an estimated hedge ratio.
-
-If the spread exhibits sufficiently stable mean-reverting behavior, deviations from its historical equilibrium may be used to generate trading signals.
-
-However, correlation alone does not establish a stable long-run equilibrium relationship.
-
-Cointegration testing, hedge-ratio stability, and structural-break analysis may be necessary depending on the selected pairs-trading method.
-
-Pairs trading is considered a potential extension of the mean-reversion research rather than a required independent strategy.
+Correlation alone does not establish a stable equilibrium or cointegration. Any pairs implementation must examine spread stability, hedge-ratio estimation, structural breaks, and the feasibility of both trading legs. Pairs trading is a potential mean-reversion extension, not a mandatory fourth standalone strategy.
 
 ### 3.3.6 Macroeconomic Conditions, Volatility, and Return Dispersion
 
-The course suggests investigating whether reversal becomes more pronounced during periods of heightened volatility or macroeconomic dislocation.
+Reversal may differ during high-volatility periods or market dislocations. A historical rolling sample standard deviation can be estimated as:
 
-Possible conditioning variables include realized volatility, return dispersion, and pairwise correlations.
+$$
+\sigma_{i,t}^{(L)} =
+\sqrt{\frac{1}{L-1}\sum_{k=0}^{L-1}
+\left(r_{i,t-k}-\overline{r}_{i,t}^{(L)}\right)^2}
+$$
 
-For a return series, realized volatility over a historical window may be estimated using:
-
-\[
-\sigma_{i,t}^{(L)}
-=\sqrt{\frac{1}{L-1}
-\sum_{k=0}^{L-1}(r_{i,t-k}-\bar r_{i,t})^2}
-\]
-
-The research may compare reversal behavior across high- and low-volatility environments.
-
-These regimes must be identified using information available at the relevant trading decision time.
+where $\overline{r}_{i,t}^{(L)}$ is the mean over the same $L$ observations. High/low volatility regimes will be determined using point-in-time information, and any macroeconomic interpretation will depend on the availability of relevant data.
 
 ### 3.3.7 Mean-Reversion Signal Generation and Position Construction
 
-Mean-reversion signals will be constructed using historical return deviations or appropriately specified relative-value measures.
+For an observed variable $X_{i,t}$, a standardized deviation may be calculated as:
 
-One potential approach is a standardized deviation:
+$$
+z_{i,t} = \frac{X_{i,t}-\mu_{i,t}}{\sigma_{i,t}}
+$$
 
-\[
-Z_{i,t}=\frac{X_{i,t}-\mu_{i,t}}{\sigma_{i,t}}
-\]
-
-where \(X_{i,t}\) is the observed variable and \(\mu_{i,t}\) and \(\sigma_{i,t}\) are historical estimates.
-
-A reversal signal may take the opposite direction of sufficiently large deviations.
-
-Signal thresholds, holding periods, and position sizing rules will be established using development-period evidence.
+Historical estimates $\mu_{i,t}$ and $\sigma_{i,t}$ must be constructed without future information. An illustrative reversal position would take the opposite direction of sufficiently large deviations. Final thresholds, holding periods, and sizing rules will be specified from development-period evidence.
 
 ### 3.3.8 Mean-Reversion Strategy Assumptions and Limitations
 
-Mean-reversion strategies depend on the assumption that selected deviations are temporary.
-
-Important limitations include persistent trends, changing equilibrium relationships, structural breaks, transaction costs, and adverse market conditions.
-
-Relative-value positions may also carry residual market exposure and financing requirements.
-
-These risks will be explicitly considered in portfolio construction and backtesting.
+Mean-reversion strategies are vulnerable to persistent trends, structural breaks, unstable reference levels, and trading costs. Relative-value positions may retain market beta and incur financing costs. Reversal signals must therefore be assessed for both statistical predictability and implementable net performance.
 
 ## 3.4 Blended Statistical Arbitrage Strategy
 
 ### 3.4.1 Economic Motivation for Combining Strategies
 
-Momentum and mean reversion are based on different hypotheses about return behavior.
-
-Momentum seeks to benefit from return continuation, while mean reversion seeks to benefit from return reversal.
-
-Combining these approaches may improve portfolio diversification when their returns are not perfectly correlated.
-
-However, diversification benefits are not guaranteed. Both strategies may experience losses simultaneously, particularly during abrupt market changes.
+Momentum and mean reversion express different hypotheses about future returns. A blended portfolio may benefit from diversification if their return streams are not perfectly correlated. However, the strategies may lose money simultaneously, and blending does not guarantee improved performance.
 
 ### 3.4.2 Momentum and Mean-Reversion Return Relationships
 
-The research will examine the relationship between the return series generated by the standalone strategies.
-
-Particular attention will be given to strategy correlation, changes in correlation across market regimes, and the effect of combining different investment horizons.
-
-The analysis will investigate whether the two strategies provide complementary exposures or largely offset each other's signals.
+The study will examine realized strategy correlations and their stability across investment horizons and volatility regimes. It will distinguish genuinely complementary strategies from signals that simply offset each other or generate unnecessary turnover.
 
 ### 3.4.3 Strategy Correlation and Diversification
 
-For momentum and mean-reversion strategy returns, portfolio variance can be expressed as:
+For strategy allocations $w_M$ and $w_R$, portfolio variance is:
 
-\[
-\sigma_P^2 =
-w_M^2\sigma_M^2+
-w_R^2\sigma_R^2+
-2w_Mw_R\rho_{MR}\sigma_M\sigma_R
-\]
+$$
+\sigma_P^2 = w_M^2\sigma_M^2 + w_R^2\sigma_R^2
++ 2w_Mw_R\rho_{MR}\sigma_M\sigma_R
+$$
 
-where \(w_M\) and \(w_R\) are strategy allocations, \(\sigma_M\) and \(\sigma_R\) are their volatilities, and \(\rho_{MR}\) is their return correlation.
-
-The equation demonstrates that portfolio risk depends on both individual strategy risks and their covariance.
-
-The empirical research will determine whether the resulting diversification is economically meaningful.
+where $\rho_{MR}$ is the correlation between the momentum and reversal return streams. Lower correlation can reduce variance for given allocations, but any improvement in Sharpe ratio also depends on expected returns and costs.
 
 ### 3.4.4 Portfolio Weighting Approaches
 
-The course recommends considering portfolio weighting when more than one compelling strategy is identified.
-
-This research will investigate predefined weighting methods rather than selecting weights solely to maximize historical returns.
-
-Weighting rules will be documented before final out-of-sample testing.
+The course suggests considering portfolio weighting when more than one compelling strategy is found. This study will use transparent baseline allocations and may compare risk-aware alternatives. Weight selection will occur using development data rather than the locked final-test sample.
 
 ### 3.4.5 Equal-Weighted and Volatility-Weighted Portfolios
 
-An equal-weighted blended portfolio provides a simple benchmark:
+An equal-weighted *strategy-return* blend can be represented as:
 
-\[
-r_{P,t}=0.5r_{M,t}+0.5r_{R,t}
-\]
+$$
+r_{P,t}^{\mathrm{gross}} = 0.5r_{M,t}^{\mathrm{gross}} + 0.5r_{R,t}^{\mathrm{gross}}
+$$
 
-An alternative is inverse-volatility weighting, where lower-volatility strategies receive relatively greater allocations.
+This identity is a simplified return-stream comparison; an executable combined portfolio must recompute underlying asset holdings, netted trades, and transaction costs. For inverse-volatility weighting:
 
-For two strategies:
+$$
+w_{M,t} = \frac{1/\widehat{\sigma}_{M,t}}{1/\widehat{\sigma}_{M,t}+1/\widehat{\sigma}_{R,t}}
+$$
 
-\[
-w_M=
-\frac{1/\sigma_M}{1/\sigma_M+1/\sigma_R}
-\]
+$$
+w_{R,t}=1-w_{M,t}
+$$
 
-\[
-w_R=1-w_M
-\]
-
-Volatility estimates must use historical information available at the allocation decision time.
-
-Neither approach guarantees superior performance.
+Volatility estimates must be based on past data. Neither weighting scheme guarantees superior net risk-adjusted returns.
 
 ### 3.4.6 Portfolio Exposure and Risk Considerations
 
-Portfolio weights must be distinguished from the underlying long and short asset exposures.
-
-Combining two strategies can change gross exposure, net exposure, market sensitivity, and transaction costs.
-
-The research will therefore distinguish between strategy-level capital allocations and the final asset-level positions.
-
-Dollar neutrality will not be treated as equivalent to beta neutrality.
+Strategy allocations differ from the final asset-level long and short exposures. The blend may change gross exposure, net exposure, benchmark beta, financing needs, and turnover. Dollar neutrality does not imply beta neutrality. Comparisons will distinguish unconstrained and normalized frameworks.
 
 ### 3.4.7 Blended Portfolio Construction Rules
 
-The blended portfolio will combine momentum and mean-reversion positions according to predefined allocation rules.
-
-Where both strategies trade the same asset, their signed positions will be combined before determining the final asset-level trade.
-
-This allows the research to evaluate whether overlapping or opposing signals reduce net exposure or trading requirements.
-
-Portfolio construction will be evaluated consistently with the backtesting assumptions in Chapter 4.
+Where strategies hold the same cryptocurrency, signed target holdings will be combined before calculating the final asset-level trade. This approach captures offsetting positions and allows transaction costs to be assessed on the net executed change rather than double-counting theoretical strategy trades. Allocation and netting rules will be documented before final testing.
 
 ### 3.4.8 Blended Strategy Assumptions and Limitations
 
-The blended approach assumes that combining distinct return patterns may provide useful diversification.
-
-Its performance may be affected by unstable correlations, changes in strategy volatility, estimation error, and transaction costs.
-
-The research will evaluate whether any improvement persists after controlling for exposure and implementation assumptions.
+Diversification depends on changing covariances, individual strategy quality, and implementation costs. A poorly performing strategy can reduce blended returns even if volatility falls. The central hypothesis is that the blend improves **net risk-adjusted performance**, not merely that it produces a smoother gross equity curve.
 
 ## 3.5 Strategy Implementation Specifications
 
 ### 3.5.1 Investment Universe and Eligible Assets
 
-The investment universe will consist of cryptocurrencies for which sufficiently reliable historical market data are available.
-
-Asset eligibility will consider data completeness, historical availability, and liquidity proxies.
-
-The final selection rules will be documented before empirical testing.
+The universe will consist of cryptocurrencies with sufficiently reliable point-in-time historical data. Eligibility will consider listing dates, observation completeness, and liquidity proxies. The design will seek to mitigate survivorship and selection bias.
 
 ### 3.5.2 Signal Definitions and Required Inputs
 
-The initial research will emphasize historical price and trading-volume information, consistent with the course's suggested data sources.
-
-Additional indicators may be introduced when they address a clearly defined hypothesis and are supported by available data.
-
-All features will be constructed using information available at the signal formation time.
+Initial signals will prioritize historical price and trading-volume information consistent with the course. Additional variables require a clearly articulated hypothesis and data provenance. Every signal must be timestamped so that the earliest permissible trade can be established.
 
 ### 3.5.3 Position Sizing and Rebalancing Rules
 
-Each strategy will specify its position direction, sizing method, holding period, and rebalancing frequency.
-
-The initial research will distinguish signal strength from portfolio allocation.
-
-Position sizing and rebalancing decisions will be evaluated for their effects on turnover, exposure, and transaction costs.
+Signal direction, size, holding period, and rebalancing frequency will be defined independently. Turnover and trading costs will be calculated from changes in actual target holdings, not from signal counts alone.
 
 ### 3.5.4 Long and Short Position Assumptions
 
-Short exposure will be treated as a modeling assumption unless the relevant trading instrument, borrowing arrangement, or derivatives implementation is identified.
-
-Historical spot market prices do not establish the feasibility or cost of short positions.
+Short positions will remain hypothetical unless an implementable instrument and financing convention are identified. Spot price histories do not establish borrow availability or derivatives funding costs.
 
 ### 3.5.5 Strategy Parameters and Selection Criteria
 
-Strategy parameters will be selected using development-period information.
-
-The research will avoid choosing parameters based on the final test period.
-
-Selection criteria will consider return predictability, risk-adjusted performance, trading costs, stability, and economic rationale.
+Parameters will be selected from development-period evidence using economic rationale, stability, risk-adjusted performance, and implementation cost considerations. Final-test data will not be used for parameter selection.
 
 ## 3.6 Chapter Summary
 
-This chapter establishes the research framework for momentum, mean-reversion, and blended statistical arbitrage strategies in cryptocurrency markets.
-
-Momentum strategies investigate return continuation, while mean-reversion strategies investigate temporary price reversals. The blended approach evaluates whether combining these patterns can improve portfolio-level performance.
-
-The chapter defines the economic motivations, candidate signals, position-construction methods, and principal limitations of each approach.
-
-The next chapter will describe the backtesting and validation procedures used to evaluate these strategies empirically.
+This chapter defines the proposed momentum, mean-reversion, and blended strategies, their economic motivations, candidate signals, and portfolio-construction principles. Chapter 4 specifies how their historical performance will be simulated and validated. No claim of profitability is made before empirical testing.

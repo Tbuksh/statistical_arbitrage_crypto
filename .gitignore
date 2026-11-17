@@ -218,3 +218,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local historical research datasets
+/notebooks/02_data_collection/data/
+/data/historical_pre2025/*.csv

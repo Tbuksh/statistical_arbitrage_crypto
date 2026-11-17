@@ -1,0 +1,4 @@
+strategy,gross_return_identity,net_return_identity,initial_turnover_identity,initial_turnover,average_turnover,average_base_cost_bps
+momentum,True,True,True,1.0,0.31198045008842074,6.239609001768413
+reversal,True,True,True,1.0,1.394385948752919,27.88771897505838
+blend,True,True,True,0.5148679863834786,0.6617045792418095,13.23409158483619

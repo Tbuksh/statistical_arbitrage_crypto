@@ -1,0 +1,10 @@
+strategy,period,observations,daily_alpha,annualized_alpha,beta,r_squared,alpha_t_stat,alpha_p_value,alpha_significant_5pct,significant_positive_alpha
+momentum,development,729,0.000342,0.124981,0.042629,0.006998,0.641644,0.521105,False,False
+momentum,validation,366,0.000582,0.212592,0.083464,0.018155,0.670263,0.50269,False,False
+momentum,full_period,1095,0.000444,0.161906,0.055818,0.010428,0.94617,0.344062,False,False
+reversal,development,729,-0.002677,-0.977268,-0.007046,0.00022,-5.206362,0.0,True,False
+reversal,validation,366,-0.003781,-1.380003,-0.058221,0.010538,-5.173925,0.0,True,False
+reversal,full_period,1095,-0.003072,-1.121268,-0.024071,0.002261,-7.111277,0.0,True,False
+blended,development,729,-0.00089,-0.324694,0.017968,0.004762,-3.232612,0.001227,True,False
+blended,validation,366,-0.001208,-0.441073,0.012991,0.001943,-3.622948,0.000291,True,False
+blended,full_period,1095,-0.000999,-0.364456,0.016181,0.003549,-4.646598,3e-06,True,False

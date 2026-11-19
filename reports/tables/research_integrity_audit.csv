@@ -1,0 +1,11 @@
+control,status
+Historical performance coverage,PASS
+Benchmark regression coverage,PASS
+Transaction-cost sensitivity coverage,PASS
+Portfolio implementation coverage,PASS
+Baseline cumulative return reconciliation,PASS
+Long-short implementation reconciliation,PASS
+Pairs-trading reporting coverage,PASS
+Market-regime reporting coverage,PASS
+Bootstrap confidence interval coverage,PASS
+Performance figure exports,PASS

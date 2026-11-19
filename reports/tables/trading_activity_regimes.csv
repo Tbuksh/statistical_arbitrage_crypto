@@ -1,0 +1,7 @@
+strategy,activity_regime,observations,mean_daily_return_pct,annualized_mean_pct,annualized_volatility_pct,sharpe_ratio,positive_day_fraction,log_return_contribution
+blended,high,573.0,-0.138863,-50.684958,17.377302,-2.916733,0.396161,-0.819945
+blended,low,282.0,-0.085046,-31.041624,13.902748,-2.232769,0.382979,-0.247349
+momentum,high,573.0,0.04217,15.39212,34.514703,0.445958,0.469459,0.149621
+momentum,low,282.0,0.152669,55.724012,30.669812,1.816901,0.475177,0.395688
+reversal,high,573.0,-0.391277,-142.816064,31.038054,-4.601321,0.369983,-2.322995
+reversal,low,282.0,-0.403637,-147.327454,29.1605,-5.052295,0.375887,-1.175479

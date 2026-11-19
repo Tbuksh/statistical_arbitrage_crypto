@@ -1,0 +1,10 @@
+strategy,period,observations,cumulative_return,annualized_return,annualized_volatility,sharpe_ratio,sortino_ratio,maximum_drawdown,calmar_ratio,total_turnover,transaction_cost_usdt
+blended,development,729,-48.6,-28.34,14.32,-2.2538,-3.0504,-53.36,-0.531,364.3853,51018.8269
+blended,full_period,1095,-66.98,-30.88,14.77,-2.4256,-3.2025,-69.92,-0.4417,603.2277,69600.7847
+blended,validation,366,-35.77,-35.69,15.64,-2.7428,-3.4861,-41.24,-0.8656,238.8424,18581.9578
+momentum,development,729,20.0,9.56,28.03,0.4619,0.8402,-38.45,0.2486,164.1464,32307.3773
+momentum,full_period,1095,52.18,15.02,29.73,0.6161,1.0888,-38.45,0.3907,283.2851,56984.9181
+momentum,validation,366,26.81,26.73,32.88,0.882,1.5008,-36.56,0.7311,119.1387,24677.5407
+reversal,development,729,-86.82,-63.75,26.13,-3.7432,-4.2037,-87.58,-0.7279,766.5174,67014.662
+reversal,full_period,1095,-97.02,-69.0,27.53,-4.1062,-4.6215,-97.13,-0.7104,1267.9639,74642.2103
+reversal,validation,366,-77.39,-77.3,30.1,-4.7638,-5.3749,-77.75,-0.9942,501.4465,7627.5484

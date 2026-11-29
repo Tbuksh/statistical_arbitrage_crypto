@@ -1,133 +1,299 @@
-# Cryptocurrency Statistical Arbitrage — Systematic Strategy Research
 
-Historical research evaluating cross-sectional momentum, short-term reversal, and blended long/short cryptocurrency strategies, alongside an exploratory BTC–ETH cointegration assessment. The project emphasizes point-in-time data controls, transaction-cost-aware backtesting, risk analysis, and transparent hypothesis evaluation.
+# Cryptocurrency Statistical Arbitrage
 
-**Status:** Version 1 — historical development research and reporting completed. **The 2025–2026 final test remains locked and excluded.** No out-of-sample or live-trading performance is claimed.
+### Systematic Investment Research | Momentum, Reversal & Cointegration
 
-## Research objectives
+**Research focus:** Quantitative investment strategies · Statistical hypothesis testing · Portfolio construction · Risk-adjusted performance · Research infrastructure · Modeling and simulation
 
-This project investigates whether systematic signals can generate attractive **net, risk-adjusted returns** in cryptocurrency markets. It evaluates:
+**Statistical arbitrage** is a systematic investment approach that uses statistical analysis to identify potentially predictable patterns in asset returns or relative prices, with the objective of generating risk-adjusted returns through disciplined trading strategies.
 
-1. Whether cross-sectional momentum produces positive net returns.
-2. Whether short-term reversal produces positive net returns.
-3. Whether an equal-weight combination of momentum and reversal improves outcomes.
-4. Whether BTC–ETH cointegration is sufficiently stable to justify a static pairs-trading hypothesis.
+This project evaluates systematic momentum and short-term reversal strategies, their combination in a blended portfolio, and conditional cointegration-based pairs trading in BTC–ETH and ETH–SOL.
 
-The objective is rigorous hypothesis testing, including documenting unsuccessful strategies—not assuming profitability.
+The research investigates four hypotheses:
 
-## Data and methodology
+- **Momentum:** Whether assets exhibiting stronger historical returns continue to outperform.
+- **Short-term reversal:** Whether recent price movements reverse over shorter horizons.
+- **Blended portfolio:** Whether combining momentum and reversal signals improves portfolio-level risk-adjusted performance.
+- **Cointegration-based pairs trading:** Whether statistically stable relative-price relationships can support conditional BTC–ETH and ETH–SOL pairs-trading signals.
 
-- **Source:** Historical Binance spot-market daily OHLCV data.
-- **Development data:** January 2022–December 2024; point-in-time eligibility and historical coverage checks applied.
-- **Assets:** ADA/USDT, BNB/USDT, BTC/USDT, DOGE/USDT, ETH/USDT, LTC/USDT, SOL/USDT, XRP/USDT.
-- **Portfolio evaluation:** 915 aligned daily holding periods, July 2022–December 2024.
-- **Execution convention:** Signals at day *t* close; assumed execution at *t+1* close; holding return from *t+1* to *t+2*.
-- **Strategies:** Dollar-neutral cross-sectional momentum, one-day reversal, and an unrenormalized equal-weight blend of their portfolio weights.
-- **Cost assumptions:** 10, 20, and 30 basis points per unit of estimated turnover; **20 bps** is the primary scenario.
-- **Evaluation:** Annualized geometric returns, volatility, Sharpe ratio, maximum drawdown, Calmar ratio, calendar-year and volatility-regime analysis, BTC benchmark regressions with HAC standard errors, and accounting sensitivity checks.
+The research follows a systematic investment workflow encompassing hypothesis formulation, historical data validation, signal development, portfolio construction, transaction-cost-aware backtesting, statistical evaluation, and investment conclusions.
 
-## Research workflow
+---
 
-| Notebook | Research stage |
+## 1. Executive Research Summary
+
+The research evaluates four investment hypotheses using historical Binance daily OHLCV data for eight cryptocurrency markets from January 2022 through December 2024. Momentum, reversal, and blended strategies were backtested using a next-open execution model. Cointegration diagnostics informed conditional BTC–ETH and ETH–SOL pairs-trading backtests.
+
+**Key findings:**
+
+- **Momentum:** Strongest relative long/short performer, generating a **15.02% annualized compounded net return**, **0.6161 Sharpe ratio**, and **−38.45% maximum drawdown** at the 20 bps base-cost assumption. Results deteriorated materially under higher execution costs.
+- **Short-term reversal:** Generated a **−69.00% annualized net return**, providing no economic support for the tested reversal investment strategy.
+- **Blended portfolio:** The 50/50 momentum–reversal combination returned **−30.88% annualized** and did not improve portfolio outcomes.
+- **Pairs trading:** BTC–ETH generated **no executed positions** under its predefined conditions; ETH–SOL produced a **−8.52% cumulative net return**. Neither supported deployment.
+- **Statistical uncertainty:** Momentum's positive estimated BTC-adjusted alpha was not statistically significant (HAC p = 0.3441); bootstrap confidence intervals for its mean return and Sharpe ratio included zero.
+
+**Investment conclusion:** Momentum warrants further research, but transaction-cost sensitivity, statistical uncertainty, and implementation constraints prevent claims of a robust, deployable trading advantage.
+
+The project demonstrates hypothesis-driven systematic investment research methodology and the construction of a Python-based portfolio simulation and evaluation workflow—including the disciplined rejection of unsupported strategies.
+
+---
+
+## 2. Research Objectives
+
+The central research question is:
+
+**Can systematic investment strategies based on momentum, short-term reversal, blended signals, and conditional cointegration-based pairs trading generate economically meaningful net risk-adjusted returns in cryptocurrency markets?**
+
+Four hypotheses were investigated:
+
+| Hypothesis | Research question | Historical conclusion |
+|---|---|---|
+| H1 — Momentum | Can cross-sectional momentum generate economically meaningful net risk-adjusted returns? | Positive development and 2024 validation results; robustness not established |
+| H2 — Reversal | Can short-term reversal generate positive net risk-adjusted returns? | Not supported |
+| H3 — Blending | Does a 50/50 momentum–reversal combination improve risk-adjusted performance? | Not supported |
+| H4 — Cointegration | Can conditional cointegration-based pairs trading generate profitable net returns? | Not supported for the tested BTC–ETH and ETH–SOL strategies |
+
+---
+
+## 3. Data and Research Methodology
+
+| Component | Specification |
 |---|---|
-| `01_market_and_strategy_selection.ipynb` | Research framework and strategy selection |
-| `02_historical_data_collection.ipynb` | Historical data collection and coverage checks |
-| `03_momentum_reversal_eda.ipynb` | Exploratory data analysis |
-| `04_clean_transform_feature_engineering.ipynb` | Data cleaning, transformation, and feature engineering |
-| `05_momentum_reversal_blended_strategy.ipynb` | Strategy development |
-| `06_backtesting_and_validation.ipynb` | Historical backtesting and validation |
-| `07_performance_evaluation_and_reporting.ipynb` | Performance evaluation and research reporting |
+| Data source | Binance Spot historical daily OHLCV |
+| Historical research period | January 2022 – December 2024 |
+| Development / validation data split | 2022–2023 / 2024 |
+| Reported portfolio observations | 1,095 daily return observations (729 development; 366 validation), including inactive days |
+| Asset universe | ADA, BNB, BTC, DOGE, ETH, LTC, SOL, XRP (USDT pairs) |
+| Main strategies | Cross-sectional momentum, one-day reversal, 50/50 blended portfolio |
+| Pairs research | BTC–ETH and ETH–SOL conditional pairs; Engle–Granger, rolling hedge ratios and spread diagnostics |
+| Portfolio construction | Hypothetical dollar-neutral long/short; long-only implementation sensitivities |
+| Execution | Signals after day *t* UTC close; earliest execution at day *t+1* UTC open; open-to-open valuation |
+| Transaction-cost scenarios | 0, 7, 20, and 40 bps per executed notional |
+| Primary cost assumption | 20 bps (7 bps commission + 13 bps slippage) |
+| Annualization / risk-free rate | 365 calendar days / 0% annual risk-free rate |
+| Evaluation metrics | Cumulative and geometric annualized returns, volatility, Sharpe, Sortino, maximum drawdown, Calmar, calendar-year and regime analysis, BTC benchmark regressions with HAC standard errors, bootstrap uncertainty, and accounting checks |
+| Final holdout data period | January 2025 onward reserved and excluded |
 
-Notebooks are organized in numbered subdirectories under `notebooks/`. Notebook 07 consumes validated historical reporting outputs from Notebook 06 rather than rerunning the backtest.
+### Research Design
 
-## Historical results
+**Signal development**
 
-**20 bps base transaction-cost scenario; development sample only**
+Momentum and reversal signals were constructed from historically available price features and converted into systematic portfolio target weights. A predefined 50/50 blend combined the two sets of weights.
 
-| Metric | Momentum | Blend | Reversal |
+**Portfolio construction**
+
+The baseline evaluates hypothetical dollar-neutral long/short portfolios with persistent signed holdings. Fully invested and cash-preserving long-only variants provide implementation sensitivity checks; their different exposures limit direct comparisons with the baseline.
+
+**Execution assumptions**
+
+Signals are formed after the completed UTC bar on day *t*. Rebalancing occurs no earlier than the next daily open (*t+1*); returns are marked using subsequent opening prices. Missing-price and historical-boundary checks restrict execution and valuation to eligible observations.
+
+**Performance and statistical analysis**
+
+Annualized compounded return is geometric, while the Sharpe ratio uses the arithmetic mean daily excess return divided by daily standard deviation, multiplied by √365. The assumed risk-free rate is zero. The research also assesses benchmark-adjusted alpha with HAC standard errors, market regimes, bootstrap confidence intervals, cost sensitivity, and rolling cointegration stability.
+
+### Research Infrastructure and Evaluation Engine
+
+The project implements a Python-based historical investment research workflow connecting data acquisition, feature engineering, signal development, portfolio simulation, statistical validation, and reporting.
+
+The infrastructure comprises five components:
+
+1. **Historical data pipeline:** Collects and validates Binance OHLCV data, checks market coverage and historical eligibility, aligns assets, and exports research datasets.
+2. **Signal generation and portfolio construction:** Develops momentum, reversal, and blended targets, alongside rolling cointegration and conditional pairs-trading signals.
+3. **Backtesting and simulation engine:** Maintains signed asset quantities, cash, marked equity, portfolio drift, rebalancing turnover, and modeled transaction costs using next-open execution.
+4. **Performance evaluation engine:** Computes net returns, compounded equity, annualized risk and return, drawdowns, and implementation and cost sensitivities.
+5. **Statistical validation and reporting:** Produces BTC benchmark regressions, regime diagnostics, bootstrap confidence intervals, pairs-trading assessments, integrity checks, and research reports.
+
+The sequential notebooks separate upstream research and backtesting from downstream reporting; Notebook 07 reads Notebook 06 outputs rather than rerunning strategy simulations.
+
+**Engineering scope:** This is a historical research and evaluation workflow, not a live-trading or production execution system. Saved notebook checks provide internal consistency evidence, but independent fresh-kernel end-to-end reproduction remains outstanding.
+
+---
+
+## 4. Historical Performance
+
+**Base scenario: 20 bps transaction costs; hypothetical long/short portfolios; January 2022–December 2024**
+
+| Metric | Momentum | Blended | Reversal |
 |---|---:|---:|---:|
-| Annualized return | +11.75% | −37.20% | −75.12% |
-| Annualized volatility | 30.95% | 18.31% | 32.35% |
-| Sharpe ratio | 0.51 | −2.45 | −4.12 |
-| Maximum drawdown | −39.62% | −70.40% | −97.10% |
+| Cumulative net return | +52.18% | −66.98% | −97.02% |
+| Annualized compounded return | +15.02% | −30.88% | −69.00% |
+| Annualized volatility | 29.73% | 14.77% | 27.53% |
+| Sharpe ratio | 0.6161 | −2.4256 | −4.1062 |
+| Maximum drawdown | −38.45% | −69.92% | −97.13% |
 
-Momentum was the strongest of the evaluated strategies, but its drawdown was substantial and its performance was sensitive to trading costs.
+Momentum outperformed the other tested long/short strategies but experienced a substantial drawdown. The blended portfolio reduced volatility without improving net profitability; differences in effective exposure also affect comparability.
 
-### Transaction-cost sensitivity
+![Historical portfolio equity curves](figures/06_backtesting_and_validation/historical_portfolio_equity.png)
 
-| Cost scenario | Momentum annualized return |
+*Historical simulated portfolio equity under the modeled execution and cost assumptions; the chart should be interpreted alongside drawdowns and statistical uncertainty.*
+
+### Development vs. Validation
+
+| Momentum metric | Development (2022–2023) | Validation (2024) |
+|---|---:|---:|
+| Cumulative net return | +20.00% | +26.81% |
+| Annualized compounded return | +9.56% | +26.73% |
+| Sharpe ratio | 0.4619 | 0.8820 |
+
+The 2024 results are a chronological historical validation segment, **not** the reserved 2025–2026 final holdout.
+
+### Transaction-Cost Sensitivity
+
+| Cost assumption | Momentum cumulative net return | Momentum annualized compounded return |
+|---|---:|---:|
+| 0 bps | +168.24% | +38.94% |
+| 7 bps | +119.97% | +30.05% |
+| 20 bps | +52.18% | +15.02% |
+| 40 bps | −13.67% | −4.78% |
+
+The momentum strategy's historical profitability was materially sensitive to transaction costs. The 0 bps row is a separately simulated zero-cost scenario, not an assumption that execution is frictionless in practice.
+
+![Transaction-cost sensitivity](figures/06_backtesting_and_validation/transaction_cost_sensitivity.png)
+
+*Higher modeled trading costs materially weaken the momentum strategy’s historical net performance.*
+
+---
+
+## 5. Statistical Validation and Research Findings
+
+### Momentum
+
+Momentum generated positive net returns in both the development and chronological validation periods. However, the BTC-adjusted annualized **arithmetic** alpha estimate of **+16.19%** was not statistically significant (**HAC p = 0.3441**).
+
+Moving-block bootstrap 95% confidence intervals included zero for both annualized arithmetic mean return (**−15.07% to +58.22%**) and Sharpe ratio (**−0.5817 to +1.7321**). Descriptive regime analysis showed different conditional returns across volatility and activity environments, but those comparisons do not establish a reliable regime-dependent advantage.
+
+![Momentum bootstrap uncertainty](figures/06_backtesting_and_validation/momentum_bootstrap_uncertainty.png)
+
+*Bootstrap uncertainty intervals include zero; the historical results do not establish a statistically reliable positive return or Sharpe ratio.*
+
+**Research interpretation:** Positive historical performance and improved 2024 validation results do not, by themselves, establish statistically reliable positive alpha.
+
+### Reversal and Blended Strategies
+
+Reversal produced negative net performance across all tested transaction-cost scenarios. The blended strategy generated a positive cumulative return only in the zero-cost scenario and negative returns at 7, 20, and 40 bps.
+
+**Research interpretation:** Combining signals can reduce measured volatility without producing better economic performance.
+
+### Cointegration and Conditional Pairs Trading
+
+The project includes exploratory cointegration tests, rolling stability checks, and conditional pairs-trading signals. These analyses use **different samples and window specifications**, so their p-values should not be treated as interchangeable.
+
+| Analysis | Result |
 |---|---:|
-| Gross, before costs | +40.32% |
-| 10 bps | +25.23% |
-| 20 bps | +11.75% |
-| 30 bps | −0.28% |
+| BTC–ETH later full-sample Engle–Granger test (917 aligned observations) | p ≈ 0.041 |
+| BTC–ETH 2024 subperiod Engle–Granger test | p ≈ 0.957 |
+| BTC–ETH rolling 365-day windows significant at 5% | 9.58% |
+| BTC–ETH separate 180-day rolling screen significant at 5% | 12.62% (93 of 737 windows) |
+| ETH–SOL 180-day rolling screen significant at 5% | 4.07% (30 of 737 windows) |
 
-### Statistical evidence and hypothesis decisions
+An earlier BTC–ETH exploratory test on a different eligible sample reported p ≈ 0.082; the discrepancy reinforces the need to specify sample construction and estimation windows when interpreting cointegration evidence.
 
-- **Momentum:** Positive estimated BTC-adjusted daily alpha (+0.0273%) under base costs, but **not statistically significant** (HAC p = 0.5749).
-- **Volatility regimes:** Momentum's observed high-minus-low volatility-regime return difference was **not statistically significant** (HAC p = 0.3055).
-- **Reversal and blend:** Negative net historical performance under all evaluated cost scenarios; the proposed equal-weight blend did not improve outcomes.
-- **BTC–ETH pairs trading:** Full-sample Engle–Granger p ≈ 0.041, but 2024 p ≈ 0.957 and only 9.58% of rolling 365-day windows rejected the no-cointegration null at 5%. The evaluated **static pairs-trading specification was rejected** because evidence was not temporally stable.
+![Rolling cointegration stability](figures/05_strategy_development/rolling_cointegration_stability.png)
 
-**Conclusion:** The historical results identify momentum as the strongest *relative* candidate, but do **not** establish robust abnormal returns, a deployable trading advantage, or future profitability.
+*Rolling cointegration diagnostics illustrate the sensitivity of the relationship to the estimation window; full-sample significance alone is insufficient evidence of stability.*
 
-## Limitations
+**Conditional pairs-trading results (20 bps baseline):**
 
-1. **Simulated execution, not live trading.** Dollar-neutral short exposures are hypothetical; ordinary unleveraged Binance spot trading cannot directly implement the short leg.
-2. **Incomplete implementation costs.** Estimated turnover-based commissions and slippage do not fully capture borrowing, financing, funding, margin, liquidity, market impact, or terminal liquidation costs.
-3. **Portfolio exposure comparability.** The blend is not gross-exposure-normalized after combining weights; its average gross exposure (0.6127) is lower than momentum's and reversal's (1.0).
-4. **Accounting approximations.** Portfolio drift and turnover are modeled approximately; passing accounting identities does not demonstrate a fully self-financing executable portfolio.
-5. **Limited historical scope.** Eight crypto spot pairs and a 2022–2024 development sample may not generalize across assets, exchanges, or market regimes.
-6. **Statistical uncertainty.** Momentum's positive BTC-adjusted alpha and apparent high-volatility advantage were not statistically significant. A BTC-only benchmark does not control for every systematic crypto risk factor.
-7. **Research selection and overfitting risk.** Strategy comparisons and exploratory tests may reflect development-sample selection; no independent final-test confirmation is reported.
-8. **Final test not evaluated.** The reserved 2025–2026 period remains locked. This Version 1 README reports historical development findings only.
+| Pair | Cumulative net return | Research finding |
+|---|---:|---|
+| BTC–ETH | 0.00% | No executed positions under the specified entry and eligibility rules |
+| ETH–SOL | −8.52% | Limited activity; negative historical net result |
 
-## Future research extensions
+**Research decision:** Neither the static BTC–ETH hypothesis nor the tested conditional pairs-trading specifications provide sufficient evidence for deployment. A significant full-sample test does not establish stable, economically tradable cointegration.
 
-The following are **proposed extensions**, not implemented or validated findings of this repository. They are deliberately outside the scope of Version 1.
+---
 
-### 1. Ensemble machine learning for signal and portfolio decisions
+## 6. Research Workflow and Reproducibility
 
-Extend the existing rule-based momentum and reversal framework with ensemble models, drawing on the separate **small-cap equity momentum prediction using ensemble machine learning** research project. That project explores Random Forest, Gradient Boosting, stacking, voting, and blending approaches to directional prediction and investment signal generation.
+The research is organized into seven sequential Jupyter notebooks.
 
-Potential experiments include:
+| Notebook | Purpose |
+|---|---|
+| `01_research_framework_hypothesis_development.ipynb` | Research framework, investment hypotheses, and evaluation criteria |
+| `02_historical_data_collection_cleaned.ipynb` | Historical data acquisition, quality controls, and coverage |
+| `03_eda_momentum_reversal.ipynb` | Exploratory return, volatility, liquidity, and correlation analysis |
+| `04_clean_transform_feature_engineering.ipynb` | Data transformation, historical feature construction, and point-in-time checks |
+| `05_strategy_development.ipynb` | Momentum, reversal, blended, and conditional pairs-trading strategy development |
+| `06_backtesting_and_validation.ipynb` | Next-open backtesting, portfolio accounting, transaction costs, and statistical validation |
+| `07_performance_evaluation_and_reporting.ipynb` | Consolidated performance analysis, research reporting, and integrity checks |
 
-- **Signal prediction:** Use lagged momentum, reversal, volatility, volume, and cross-sectional features to estimate future return direction or expected returns, rather than relying exclusively on fixed ranking rules.
-- **Signal combination:** Compare Random Forest, Gradient Boosting, voting, stacking, and blending against the existing deterministic momentum/reversal baselines.
-- **Decision layer:** Translate predictions and calibrated confidence into asset ranking, trade selection, position sizing, and turnover-aware portfolio weights; optionally abstain from low-confidence trades.
-- **Regime adaptation:** Test whether model selection or signal weighting conditional on historically observable volatility regimes improves stability, without assuming that the current regime result is statistically reliable.
-- **Economic evaluation:** Compare net Sharpe, drawdown, turnover, cost sensitivity, and benchmark-adjusted returns—not only accuracy, F1, or ROC-AUC.
+These are the notebook names represented by the reviewed uploads; repository paths should be updated to match the final committed filenames.
 
-**Validation requirement:** Use chronological training and validation with point-in-time features, leakage-safe stacking, and walk-forward evaluation. Freeze model and portfolio decisions before any separately authorized final holdout test. A more accurate classifier is useful only if it improves investment decisions after costs and risk constraints.
+The reporting notebook consumes saved results from Notebook 06, separating simulation and performance calculation from presentation. Saved reporting checks pass for the available outputs, including baseline reconciliation, cost sensitivity, benchmark regression coverage, and report exports.
 
-**Research question:** *Do ensemble learning methods improve the economic quality and robustness of momentum/reversal investment decisions relative to the existing rule-based framework?*
+**Reproducibility status:** The saved notebooks document completed historical research and reporting. A clean-environment, fresh-kernel, end-to-end reproduction has **not** been independently verified. The 2025–2026 final holdout remains excluded.
 
-### 2. Transfer the framework to U.S. small-cap equities
+---
 
-Apply the same research sequence—hypothesis formulation, historical data validation, signal construction, cost-aware backtesting, statistical testing, and reporting—to a point-in-time U.S. small-cap stock universe.
+## 7. Research Limitations
 
-Key adaptations would include:
+The most important limitations are:
 
-- **Universe construction:** Historical market-cap eligibility, listing and delisting histories, survivorship-bias controls, corporate actions, splits, and dividends.
-- **Equity market structure:** Exchange calendars, trading halts, market hours, bid–ask spreads, liquidity, and stock-borrow availability and costs for short positions.
-- **Portfolio design:** Sector and factor exposure controls, concentration limits, capacity constraints, and realistic small-cap market-impact assumptions.
-- **Benchmarks:** Small-cap equity benchmarks and relevant equity risk factors, rather than BTC alone.
-- **Model comparison:** Evaluate the existing rule-based momentum/reversal/blend framework alongside the separate small-cap ensemble ML methodology under consistent portfolio and transaction-cost assumptions.
-- **Validation:** Chronological walk-forward research and a separately reserved, untouched final test period.
+1. **Execution feasibility:** Hypothetical short positions cannot be implemented directly through ordinary unleveraged Binance Spot trading; the long-only variants have materially different market exposure.
+2. **Trading costs and financing:** The 20 bps baseline models commission and slippage but does not fully incorporate short borrowing, financing, margin, liquidation, funding, or market impact.
+3. **Statistical uncertainty:** Momentum's estimated positive BTC-adjusted alpha is not statistically significant; bootstrap confidence intervals include zero.
+4. **Cointegration stability:** Full-sample, subperiod, and rolling-window tests produce mixed evidence; conditional pairs strategies were inactive or unprofitable.
+5. **Portfolio comparability:** Baseline long/short, blended, and long-only implementations have different exposure and cash characteristics; direct performance comparisons require care.
+6. **Model and sample risk:** Eight assets and the 2022–2024 historical window may not generalize to other markets, regimes, or transaction-cost conditions. A BTC-only regression is not a comprehensive risk-factor model.
+7. **Research reproducibility:** Saved checks support internal consistency, but clean-environment, fresh-kernel reproduction remains outstanding.
+8. **Final validation:** The reserved 2025–2026 holdout has not been evaluated, and no live performance is claimed.
 
-**Research question:** *Does the framework generalize from cryptocurrency markets to U.S. small-cap equities, and do ensemble-derived signals improve net risk-adjusted portfolio outcomes?*
+These limitations guide further research and prevent premature claims of deployment readiness.
 
-These extensions are intended to test **generalizability and incremental decision value**, not to presume improvements.
+---
 
-## Reproducibility and research status
+## 8. Future Research
 
-The seven notebooks document the development workflow and the assumptions used to generate the reported historical results. The final reporting notebook reads the historical outputs exported by the backtesting notebook.
+Future research will build on the findings and limitations of Version 1, investigating whether systematic investment strategies can achieve more robust and economically meaningful risk-adjusted performance.
 
-**Version 1:** Historical research and reporting draft completed. A separate fresh-kernel reproduction and GitHub publication review should be completed before describing the repository as independently reproducible. The 2025–2026 final test remains excluded.
+The following extensions are proposed and have not been implemented or validated as part of Version 1.
 
-## Research literature — \
+### 8.1 Ensemble Machine Learning
 
-The following is the project's initial foundational and cryptocurrency research reading list. Inclusion is **not** a claim that every paper has been critically reviewed or replicated. Bibliographic details for entry 10 remain unverified.
+Version 1 found that momentum generated positive historical net returns, while reversal and blended strategies underperformed. However, momentum's estimated BTC-adjusted alpha was not statistically significant.
+
+Future research will investigate whether Random Forest, Gradient Boosting, stacking, voting, and blending models can improve signal selection, conditional allocation, and investment decisions relative to the existing rules-based strategies.
+
+Evaluation will emphasize point-in-time features, chronological and walk-forward validation, transaction costs, turnover, drawdowns, and incremental risk-adjusted performance.
+
+**Research question:** *Can ensemble machine learning improve the economic performance and statistical robustness of momentum and reversal strategies beyond the existing rules-based framework?*
+
+### 8.2 Regime-Aware Strategy Evaluation
+
+Version 1 identified differences in historical strategy performance across market conditions, but the exploratory regime findings did not establish a statistically reliable regime-dependent advantage.
+
+Future research will investigate whether observable volatility, trend, and liquidity regimes help explain momentum and reversal performance, identify periods of cointegration instability, and support more effective strategy selection or portfolio risk management.
+
+The analysis will compare unconditional strategies against regime-conditioned approaches while controlling for transaction costs, statistical uncertainty, and overfitting.
+
+**Research question:** *Can observable market regimes improve strategy selection, cointegration stability assessment, and net risk-adjusted portfolio performance?*
+
+### 8.3 U.S. Small-Cap Equities
+
+Version 1 established a systematic research framework for historical data collection, feature engineering, signal construction, portfolio simulation, and statistical validation in cryptocurrency markets.
+
+Future research will investigate whether this methodology generalizes to U.S. small-cap equities, incorporating point-in-time universe construction, corporate actions, delisting and survivorship-bias controls, equity risk factors, short-borrow constraints, liquidity, and market impact.
+
+The extension will evaluate momentum, reversal, and potentially ensemble-derived signals using realistic trading assumptions and independent chronological validation.
+
+**Research question:** *Can the systematic investment research framework identify statistically reliable and economically meaningful investment opportunities in U.S. small-cap equities?*
+
+---
+
+## 9. Research Conclusion
+
+The principal finding is that **historical strategy performance must be evaluated jointly with transaction costs, statistical uncertainty, portfolio construction, and implementation feasibility**.
+
+Momentum emerged as the strongest relative long/short candidate, while reversal, the blended strategy, and tested static or conditional pairs-trading approaches did not provide sufficient evidence to justify deployment under the evaluated specifications.
+
+The next research stage is to establish stronger robustness and reproducibility before considering more complex predictive models or additional markets.
+
+---
+
+## Research Literature
+
+The following is the project's initial foundational and cryptocurrency research reading list. Inclusion is **not** a claim that every paper has been critically reviewed or replicated. Some bibliographic details remain subject to verification.
 
 1. **Markowitz, H. (1952).** [Portfolio Selection](https://doi.org/10.1111/j.1540-6261.1952.tb01525.x). *The Journal of Finance*. — Portfolio diversification and risk.
 2. **Sharpe, W. F. (1964).** [Capital Asset Prices: A Theory of Market Equilibrium Under Conditions of Risk](https://doi.org/10.1111/j.1540-6261.1964.tb02865.x). *The Journal of Finance*. — Market risk and asset pricing.
@@ -138,12 +304,6 @@ The following is the project's initial foundational and cryptocurrency research 
 7. **Zaremba et al. (2021).** [Up or Down? Short-Term Reversal, Momentum, and Liquidity Effects in Cryptocurrency Markets](https://doi.org/10.1016/j.irfa.2021.101908). — Return effects and liquidity; full author details pending review.
 8. **Wen et al. (2022).** [Intraday Return Predictability in the Cryptocurrency Markets: Momentum, Reversal, or Both](https://doi.org/10.1016/j.najef.2022.101733). — Horizon-dependent return predictability; full author details pending review.
 9. **Kozlowski et al. (2021).** [Cryptocurrency Return Reversals](https://doi.org/10.1080/13504851.2020.1784831). — Cryptocurrency reversals; full author details pending review.
-10. **Tzouvanas et al. (2020) — provisional entry.** Exact paper title, authorship, and publication link **not yet verified**. Retained as a literature-catalog placeholder, **not as a verified citation or evidentiary source**.
 11. **Gatev, E., Goetzmann, W. N., & Rouwenhorst, K. G. (2006).** [Pairs Trading: Performance of a Relative-Value Arbitrage Rule](https://doi.org/10.1093/rfs/hhj020). *The Review of Financial Studies*. — Foundational pairs-trading methodology.
 
-### Additional literature informing the proposed ensemble-ML extension
-
-- Zhao, A. B., & Cheng, T. (2022). [Stock return prediction: Stacking a variety of models](https://www.sciencedirect.com/science/article/pii/S0927539822000342). *Journal of Empirical Finance*.
-- Mekelburg, E., & Strauss, J. (2024). [Pooling and winsorizing machine learning forecasts to predict stock returns with high-dimensional data](https://www.sciencedirect.com/science/article/pii/S0927539824000732). *Journal of Empirical Finance*.
-
-*For research and educational purposes only. Not investment advice.*
+*Independent quantitative investment research. Historical simulated results are not evidence of future profitability. For research and educational purposes only.*

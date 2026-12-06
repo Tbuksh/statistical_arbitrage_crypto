@@ -1,3 +1,3 @@
-pair,observations,cumulative_return_pct,annualized_return_pct,annualized_volatility_pct,sharpe_ratio,maximum_drawdown_pct,total_turnover,transaction_cost_usdt,final_equity
-BTCUSDT_ETHUSDT,1095,0.0,0.0,0.0,,0.0,0.0,0.0,100000.0
-ETHUSDT_SOLUSDT,1095,-8.520367,-2.924835,2.872527,-1.018753,-9.019354,2.24267,429.553711,91479.633321
+pair,observations,active_position_days,executed_rebalances,position_entries,position_exits,cumulative_return_pct,annualized_return_pct,annualized_volatility_pct,sharpe_ratio,maximum_drawdown_pct,total_turnover,transaction_cost_usdt,final_equity
+BTCUSDT_ETHUSDT,1095,0,0,0,0,0,0,0,,0,0,0,100000
+ETHUSDT_SOLUSDT,1095,7,8,1,1,-8.520367,-2.924835,2.872527,-1.018753,-9.019354,2.24267,429.553711,91479.633321

@@ -1,11 +1,11 @@
 control,status
-Historical performance coverage,PASS
-Benchmark regression coverage,PASS
-Transaction-cost sensitivity coverage,PASS
-Portfolio implementation coverage,PASS
-Baseline cumulative return reconciliation,PASS
-Long-short implementation reconciliation,PASS
-Pairs-trading reporting coverage,PASS
-Market-regime reporting coverage,PASS
-Bootstrap confidence interval coverage,PASS
-Performance figure exports,PASS
+Six-strategy coverage,PASS
+Historical period coverage (18 rows),PASS
+BTC benchmark regression coverage (18 rows),PASS
+Momentum transaction-cost coverage (4 scenarios),PASS
+Portfolio implementation coverage (12 rows),PASS
+Momentum baseline return reconciliation,PASS
+Conditional pairs-trading reporting,PASS
+Bootstrap confidence interval consistency,PASS
+Four performance figure exports,PASS
+Historical reporting data integrity,PASS

@@ -2,239 +2,185 @@
 
 ### 7.10.1 Research Objective and Hypotheses
 
-The objective of this research was to evaluate whether momentum, short-term reversal, and cointegration-based pairs-trading strategies could generate profitable, risk-adjusted returns in cryptocurrency markets after accounting for transaction costs.
+This research evaluated whether systematic cryptocurrency trading strategies could generate profitable, risk-adjusted returns after transaction costs.
 
-The research investigated three primary hypotheses:
+Four research hypotheses were investigated:
 
-- **H1 — Momentum:** Historical cryptocurrency price momentum can generate positive net portfolio returns.
-- **H2 — Short-Term Reversal:** Short-term price reversals can generate positive net portfolio returns.
-- **H3 — Pairs Trading:** Cointegration-based relative-value relationships can generate profitable trading opportunities.
+- **H1 — Momentum:** Cross-sectional price momentum can generate positive net portfolio returns.
+- **H2 — Short-Term Reversal:** Short-term price reversal can generate positive net portfolio returns.
+- **H3 — Blended Strategy:** Combining momentum and reversal can improve portfolio performance.
+- **H4 — Conditional Pairs Trading:** Cointegration-based relative-value strategies can generate profitable trading opportunities.
 
-The study also evaluated whether observed profitability remained economically meaningful under alternative execution costs, portfolio implementations, and market conditions.
+Six cross-sectional strategy implementations were evaluated, alongside two conditional cryptocurrency pairs. Additional analyses examined BTC benchmark-adjusted performance, transaction costs, portfolio implementation, and statistical uncertainty.
 
 ### 7.10.2 Historical Data and Research Methodology
 
-The research examined eight Binance Spot cryptocurrency pairs quoted in USDT:
+| Component | Specification |
+|---|---|
+| Data source | Binance Spot daily OHLCV |
+| Asset universe | BTC, ETH, BNB, XRP, ADA, SOL, DOGE, LTC (USDT pairs) |
+| Research period | January 2022–December 2024 |
+| Development | 2022–2023 (729 daily return observations) |
+| Validation | 2024 (366 daily return observations) |
+| Full evaluation | 1,095 daily return observations |
+| Execution | Signals after UTC close; next-day UTC open |
+| Initial capital | 100,000 USDT |
+| Primary implementation | Hypothetical long-short |
+| Baseline transaction costs | 20 bps per traded notional (7 bps commission + 13 bps slippage) |
+| Annualization | 365 days; zero risk-free rate |
+| Final holdout | 2025–2026, excluded |
 
-BTC, ETH, BNB, XRP, ADA, SOL, DOGE, and LTC.
+The research incorporated persistent portfolio holdings, transaction-cost accounting, chronological development and validation periods, and multiple performance metrics.
 
-The historical research period covered January 1, 2022, through December 31, 2024.
+Historical evaluations included cumulative net returns, compounded annualized returns, volatility, Sharpe and Sortino ratios, maximum drawdown, turnover, HAC-robust BTC benchmark regressions, transaction-cost sensitivity, portfolio implementation comparisons, conditional pairs trading, and moving-block bootstrap confidence intervals.
 
-The sample was divided into:
-
-- **Development:** 2022–2023.
-- **Validation:** 2024.
-
-The 2025–2026 final holdout was excluded from the analysis.
-
-The research used historical OHLCV market data, eligibility controls, and lagged trading signals to evaluate three cross-sectional strategies:
-
-1. Momentum.
-2. Short-term reversal.
-3. Blended momentum and reversal.
-
-A separate conditional pairs-trading analysis examined BTC–ETH and ETH–SOL.
-
-Portfolio performance was evaluated using a daily backtesting framework with persistent holdings, transaction-cost accounting, and next-day execution assumptions.
-
-The primary hypothetical long-short backtests used an initial portfolio value of 100,000 USDT and a baseline execution cost of 20 basis points per traded notional, consisting of 7 basis points of commission and 13 basis points of slippage.
-
-The performance evaluation included cumulative return, annualized compounded return, annualized volatility, Sharpe ratio, Sortino ratio, maximum drawdown, Calmar ratio, turnover, and transaction costs.
-
-BTC benchmark regression, implementation sensitivity, market-regime diagnostics, and bootstrap confidence intervals provided additional evidence.
-
-The long-short portfolios were hypothetical research implementations and should not be interpreted as directly executable Binance Spot strategies.
+The long-short portfolios represent hypothetical research implementations rather than directly executable Binance Spot strategies.
 
 ### 7.10.3 Historical Portfolio Performance
 
-The full-period baseline results were:
+**Baseline Results — 20 bps Transaction Costs, 2022–2024**
 
-| Metric | Momentum | Reversal | Blended |
-|---|---:|---:|---:|
-| Cumulative net return | 52.18% | -97.02% | -66.98% |
-| Annualized compounded return | 15.02% | -69.00% | -30.88% |
-| Annualized volatility | 29.73% | 27.53% | 14.77% |
-| Sharpe ratio | 0.6161 | -4.1062 | -2.4256 |
-| Sortino ratio | 1.0888 | -4.6215 | -3.2025 |
-| Maximum drawdown | -38.45% | -97.13% | -69.92% |
+| Strategy | Cumulative Net Return | CAGR | Sharpe Ratio | Maximum Drawdown |
+|---|---:|---:|---:|---:|
+| Momentum | +18.67% | +5.87% | +0.3634 | −26.57% |
+| Blended | −31.67% | −11.92% | −0.9036 | −34.23% |
+| Reversal Baseline | −90.28% | −54.02% | −3.3288 | −91.20% |
+| Reversal Conditioned | −89.06% | −52.18% | −4.9138 | −89.76% |
+| Rebalance Day | −60.95% | −26.90% | −1.9342 | −61.51% |
+| Reversal Smoothed | −77.91% | −39.55% | −3.4922 | −78.02% |
 
-**Momentum**
+Momentum was the only cross-sectional strategy with positive cumulative net returns over the full research period.
 
-Momentum was the only primary strategy to generate positive cumulative net returns under the baseline hypothetical long-short implementation.
+However, momentum's annualized compounded return declined from **+15.10% during development** to **−10.36% during validation**, representing a substantial deterioration in historical performance.
 
-It generated a cumulative net return of 20.00% during development and 26.81% during validation.
+All reversal implementations generated negative full-period returns, while blending failed to improve profitability.
 
-Although the strategy remained profitable in both periods, its maximum drawdown of 38.45% and Sharpe ratio of 0.6161 indicated meaningful risk relative to realized returns.
-
-**Short-Term Reversal**
-
-Reversal generated substantial losses during both development and validation.
-
-Its full-period cumulative net return was -97.02%, indicating that the tested reversal specification was economically unsuccessful.
-
-**Blended Strategy**
-
-The blended strategy generated a cumulative net loss of 66.98%.
-
-Combining momentum and reversal reduced portfolio volatility relative to momentum alone but did not produce positive compounded returns.
-
-**Finding**
-
-Momentum was the strongest historical candidate among the three primary strategies. Reversal and the blended strategy were not supported by the observed net portfolio performance.
+**Finding:** Momentum was the strongest historical candidate, but its weak validation-period performance and modest full-period Sharpe ratio limit confidence in its robustness.
 
 ### 7.10.4 Risk-Adjusted and Benchmark-Relative Performance
 
-The BTC benchmark regression evaluated the strategies' estimated linear market exposure and benchmark-adjusted performance.
+HAC-robust BTC benchmark regression produced the following full-period estimates:
 
-| Metric | Momentum | Reversal | Blended |
+| Strategy | Annualized Arithmetic Alpha | BTC Beta | Alpha p-value |
 |---|---:|---:|---:|
-| Annualized arithmetic alpha | 16.19% | -112.13% | -36.45% |
-| BTC beta | 0.0558 | -0.0241 | 0.0162 |
-| Alpha p-value | 0.3441 | <0.000001 | 0.000003 |
+| Momentum | +8.02% | +0.0073 | 0.4868 |
+| Blended | −12.21% | +0.0097 | 0.0577 |
+| Reversal Baseline | −76.34% | +0.0335 | <0.001 |
+| Reversal Conditioned | −73.37% | +0.0202 | <0.001 |
+| Rebalance Day | −30.25% | +0.0035 | 0.0004 |
+| Reversal Smoothed | −49.73% | +0.0114 | <0.001 |
 
-Momentum generated positive estimated alpha, but its p-value of 0.3441 exceeded the 5% significance threshold.
+Momentum generated positive estimated benchmark-adjusted alpha, but it was not statistically significant at the 5% threshold.
 
-Therefore, the regression did not establish statistically significant positive BTC-adjusted alpha.
+All four reversal implementations generated statistically significant negative alpha. Blended alpha was negative but not significant at the 5% threshold.
 
-Reversal and blended strategies generated statistically significant negative alpha estimates.
+Low estimated BTC betas indicate limited linear sensitivity to the selected benchmark, not complete market neutrality.
 
-The estimated BTC betas were relatively small, but the single-factor model did not establish complete market neutrality or independence from broader cryptocurrency risk factors.
-
-**Finding**
-
-Positive realized momentum returns did not translate into statistically established positive benchmark-adjusted alpha.
+**Finding:** None of the evaluated strategies demonstrated statistically significant positive BTC-adjusted alpha.
 
 ### 7.10.5 Economic Robustness and Portfolio Implementation
 
-**Transaction-Cost Sensitivity**
+**Transaction-Cost Sensitivity — Momentum**
 
-Momentum generated the following cumulative net returns under alternative execution-cost assumptions:
-
-| Cost assumption | Momentum cumulative return |
-|---|---:|
-| 0 basis points | 168.24% |
-| 7 basis points | 119.97% |
-| 20 basis points | 52.18% |
-| 40 basis points | -13.67% |
-
-Momentum remained profitable at the baseline 20-basis-point assumption but became unprofitable under the 40-basis-point stress scenario.
-
-Reversal remained unprofitable even without transaction costs. The blended strategy generated positive cumulative returns only under the zero-cost scenario.
-
-These findings demonstrate that execution costs materially affected economic performance.
-
-**Portfolio Implementation**
-
-Momentum was also evaluated under alternative portfolio constructions:
-
-| Implementation | Cumulative net return | Maximum drawdown |
+| Transaction Cost | Cumulative Net Return | Sharpe Ratio |
 |---|---:|---:|
-| Hypothetical long-short | 52.18% | -38.45% |
-| Fully invested long-only | 688.79% | -61.89% |
-| Cash-preserving long-only | 248.83% | -35.94% |
+| 0 bps | +108.96% | 1.1903 |
+| 7 bps | +71.42% | 0.9008 |
+| 20 bps | +18.67% | 0.3634 |
+| 40 bps | −32.61% | −0.4617 |
 
-All three momentum implementations generated positive historical net returns.
+Momentum's profitability deteriorated materially as transaction costs increased. Although profitable under the baseline 20 bps assumption, it became unprofitable under the 40 bps stress scenario.
 
-However, the long-only implementations changed capital allocation and directional market exposure. Their higher returns therefore do not independently demonstrate stronger statistical arbitrage signals.
+**Portfolio Implementation — Momentum**
 
-The fully invested long-only implementation also experienced substantially greater volatility and downside risk.
+| Implementation | Cumulative Net Return | Annualized Volatility | Maximum Drawdown |
+|---|---:|---:|---:|
+| Hypothetical long-short | +18.67% | 22.83% | −26.57% |
+| Fully invested long-only | +318.84% | 74.66% | −62.81% |
 
-**Finding**
+The fully invested long-only implementation generated substantially higher historical returns but also exhibited much greater volatility and deeper drawdowns.
 
-Momentum demonstrated historical profitability under several tested assumptions, but its performance was sensitive to transaction costs and portfolio construction.
+These results reflect materially different directional exposures and portfolio construction assumptions. Higher long-only returns do not independently establish stronger statistical arbitrage performance.
 
-### 7.10.6 Pairs Trading, Market Regimes, and Statistical Uncertainty
+**Finding:** Momentum profitability was highly sensitive to transaction costs and implementation choices, limiting its economic robustness.
 
-**Conditional Pairs Trading**
+### 7.10.6 Conditional Pairs Trading and Statistical Uncertainty
 
-The BTC–ETH strategy generated no executed positions and therefore produced zero cumulative return.
+**Conditional Pairs-Trading Results**
 
-The ETH–SOL strategy generated a cumulative net loss of 8.52%, with a Sharpe ratio of -1.0188.
+| Pair | Completed Trading Episodes | Cumulative Net Return | Sharpe Ratio |
+|---|---:|---:|---:|
+| BTC–ETH | 0 | 0.00% | Undefined |
+| ETH–SOL | 1 | −8.52% | −1.0188 |
 
-Neither pair demonstrated convincing evidence of profitable historical trading under the tested specifications.
+BTC–ETH generated no executed positions. Its zero return therefore reflects inactivity rather than demonstrated break-even trading performance.
 
-**Market-Regime Analysis**
+ETH–SOL completed one trading episode across seven active position days, producing a negative cumulative net return after transaction costs.
 
-Momentum generated positive conditional annualized arithmetic mean returns across both volatility and trading-activity regimes.
+The limited number of completed trading episodes prevents reliable conclusions about broader pairs-trading profitability.
 
-| Market regime | Annualized arithmetic mean | Sharpe ratio |
-|---|---:|---:|
-| High volatility | 13.02% | 0.3537 |
-| Low volatility | 38.60% | 1.2495 |
-| High trading activity | 15.39% | 0.4460 |
-| Low trading activity | 55.72% | 1.8169 |
+**Statistical Uncertainty — Momentum**
 
-The stronger conditional results in lower-volatility and lower-activity environments suggest that historical market conditions influenced momentum performance.
+The moving-block bootstrap used 2,000 replications and blocks of 14 consecutive daily observations.
 
-However, these descriptive comparisons do not establish statistical significance, causality, or an independently profitable regime-switching strategy.
+| Metric | Observed Estimate | 95% Confidence Interval |
+|---|---:|---|
+| Annualized arithmetic mean return | +8.30% | [−13.25%, +30.62%] |
+| Annualized Sharpe ratio | 0.3634 | [−0.5924, +1.2756] |
 
-**Statistical Uncertainty**
+Both confidence intervals include zero.
 
-A moving-block bootstrap with 2,000 replications and 14-observation blocks estimated the following 95% confidence intervals:
+The annualized arithmetic mean return of +8.30% is distinct from the compounded annualized return of +5.87%.
 
-| Momentum statistic | Observed | 95% confidence interval |
-|---|---:|---:|
-| Annualized arithmetic mean return | 18.31% | -15.07% to 58.22% |
-| Annualized Sharpe ratio | 0.6161 | -0.5817 to 1.7321 |
-
-Both confidence intervals included zero.
-
-The bootstrap analysis therefore did not establish statistically reliable positive expected performance under its assumptions.
-
-**Finding**
-
-Pairs trading did not demonstrate profitability, momentum performance varied across historical market conditions, and statistical uncertainty remained substantial.
+**Finding:** Conditional pairs trading did not demonstrate profitable historical performance, while momentum's statistical uncertainty remained substantial.
 
 ### 7.10.7 Research Limitations
 
-The findings are subject to several limitations:
-
-1. **Historical sample:** Results cover 2022–2024 and may not generalize to future market conditions.
-
-2. **Statistical uncertainty:** Positive historical momentum performance was not supported by confidence intervals excluding zero or statistically significant positive BTC-adjusted alpha.
-
-3. **Transaction costs:** Modeled execution costs may not capture actual order-book depth, dynamic spreads, market impact, or execution delays.
-
-4. **Short-selling feasibility:** The primary long-short backtests are hypothetical and do not include all borrowing, financing, margin, or operational requirements.
-
-5. **Market exposure:** Long-only results may reflect directional cryptocurrency market exposure rather than market-neutral statistical arbitrage.
-
-6. **Pairs-trading evidence:** The tested pairs produced insufficient profitable trading activity to support a reliable relative-value strategy.
-
-7. **Regime analysis:** Conditional regime comparisons were descriptive and were not independently validated as predictive trading rules.
-
-8. **Model and strategy selection:** Historical comparisons and bootstrap intervals do not eliminate selection bias or multiple-testing concerns.
-
-9. **Benchmark limitations:** A single BTC factor does not capture every relevant cryptocurrency risk exposure.
-
-10. **Final holdout:** The 2025–2026 period remains excluded and has not been used to establish out-of-sample performance.
+1. **Historical evidence:** Results are limited to 2022–2024 and may not generalize to future market conditions.
+2. **Validation deterioration:** Momentum's positive development-period performance did not persist during the 2024 validation period.
+3. **Statistical reliability:** Positive full-period momentum returns were not supported by statistically significant positive BTC-adjusted alpha or bootstrap confidence intervals excluding zero.
+4. **Execution assumptions:** Modeled transaction costs may not fully capture market impact, liquidity constraints, changing spreads, or execution delays.
+5. **Short-selling feasibility:** Hypothetical long-short portfolios do not incorporate all borrowing, financing, margin, and operational requirements.
+6. **Market exposure:** Fully invested long-only portfolios introduce directional cryptocurrency exposure and are not equivalent to market-neutral statistical arbitrage.
+7. **Pairs-trading evidence:** Limited executed trading activity restricts conclusions about the profitability and repeatability of conditional relative-value strategies.
+8. **Selection and benchmark risk:** Strategy selection, multiple testing, and reliance on a single BTC benchmark may leave important biases or risk exposures unaccounted for.
+9. **Reproducibility:** The final reporting audit established internal consistency, but independent fresh-kernel reproduction and separate backtesting-engine verification remain outstanding.
+10. **Final holdout:** The reserved 2025–2026 period remains excluded and has not been evaluated.
 
 These limitations prevent the historical findings from being interpreted as proof of a consistently profitable or fully executable trading strategy.
 
 ### 7.10.8 Final Hypothesis Assessment
 
-| Hypothesis | Historical evidence | Assessment |
+| Hypothesis | Historical Evidence | Assessment |
 |---|---|---|
-| H1 — Momentum | Positive net returns in development and validation; positive full-period Sharpe ratio | Supported descriptively, but statistical and economic robustness remain insufficient |
-| H2 — Short-term reversal | Negative net returns and Sharpe ratios | Not supported under the tested specification |
-| H3 — Cointegration-based pairs trading | No executed BTC–ETH positions; negative ETH–SOL performance | Not supported by sufficient profitable trading evidence |
+| H1 — Momentum | Positive full-period net returns, negative validation-period CAGR, no significant positive alpha | Descriptive full-period profitability; robust edge not established |
+| H2 — Short-Term Reversal | All four variants generated negative full-period returns and Sharpe ratios | Not supported under tested specifications |
+| H3 — Blended Strategy | Negative cumulative and compounded returns despite lower volatility | Not supported under tested specification |
+| H4 — Conditional Pairs Trading | No BTC–ETH executions; one losing ETH–SOL trading episode | Insufficient evidence of profitable trading opportunities |
+
+### 7.10.9 Research Integrity
+
+The final historical reporting audit passed **10 of 10 checks**, covering strategy and period completeness, BTC benchmark regression results, transaction-cost scenarios, implementation coverage, baseline reconciliation, pairs-trading reporting, bootstrap consistency, figure exports, and historical data integrity.
+
+This confirms internal reporting consistency within the tested checks, not independent verification of the underlying backtesting engine or full research reproducibility.
 
 ### Final Research Conclusion
 
-The research evaluated whether momentum, short-term reversal, and cointegration-based pairs-trading strategies could generate profitable, risk-adjusted cryptocurrency returns after transaction costs.
+**Momentum was the strongest historical candidate among the evaluated cryptocurrency strategies.**
 
-**Momentum was the strongest historical candidate.**
+Under the baseline hypothetical long-short implementation, momentum generated:
 
-Under the baseline hypothetical long-short implementation, momentum generated a cumulative net return of 52.18%, an annualized compounded return of 15.02%, and a Sharpe ratio of 0.6161.
+- **+18.67%** cumulative net return.
+- **+5.87%** compounded annualized return.
+- **0.3634** annualized Sharpe ratio.
+- **−26.57%** maximum drawdown.
 
-However, the strategy experienced substantial drawdowns, became unprofitable under the 40-basis-point transaction-cost scenario, and did not demonstrate statistically significant positive BTC-adjusted alpha.
+However, momentum generated a negative compounded return during the 2024 validation period, became unprofitable under the 40 bps transaction-cost scenario, did not demonstrate statistically significant positive BTC-adjusted alpha, and produced bootstrap confidence intervals that included zero.
 
-The bootstrap confidence intervals also included zero, indicating substantial uncertainty around positive expected performance.
+All reversal variants and the blended strategy generated negative full-period net returns. Conditional pairs trading did not provide sufficient profitable trading evidence.
 
-Short-term reversal and blended strategies generated negative historical net returns, while the tested cointegration-based pairs did not demonstrate sufficient profitable trading activity.
+**Overall conclusion:** Momentum demonstrated positive full-period historical profitability under the baseline research assumptions, but the analysis did not establish a statistically reliable, economically robust, and fully executable cryptocurrency statistical arbitrage strategy.
 
-**The central research objective was therefore answered with a qualified result: momentum demonstrated positive realized historical profitability under the baseline assumptions, but the research did not establish a statistically reliable, economically robust, and fully executable cryptocurrency statistical arbitrage strategy.**
+The findings support further independent investigation rather than immediate investment deployment.
 
-The results identify momentum as a candidate for further independent validation rather than a confirmed investment opportunity.
-
-The 2025–2026 final holdout remains excluded from this report.
+The reserved 2025–2026 final holdout remains excluded.

@@ -87,13 +87,13 @@ Four hypotheses were investigated:
 
 The candidate markets vary considerably in trading activity. Historical average volume provides descriptive context for the candidate universe; actual daily portfolio selection uses lagged rolling USDT quote volume and historical eligibility, not a ranking computed over the entire sample.
 
-![Historical average daily USDT trading volume](figures/v2_report/average_daily_trading_volume.png)
+![Historical average daily USDT trading volume](figures/03_eda_momentum_reversal/average_daily_trading_volume.png)
 
 *Figure 1. Historical average daily USDT trading volume across 50 candidate cryptocurrencies (descriptive full-period ranking; logarithmic scale).*
 
 Cryptocurrency returns also exhibit substantial common movement. For example, the historical daily return correlation is approximately 0.82 for BTC–ETH and 0.71 for BTC–SOL. Positive correlation reduces the independence of cross-sectional opportunities, but does not itself establish cointegration.
 
-![Daily return correlations across 15 liquid cryptocurrencies](figures/v2_report/daily_return_correlations.png)
+![Daily return correlations across 15 liquid cryptocurrencies](figures/03_eda_momentum_reversal/daily_return_correlation_heatmap.png)
 
 *Figure 2. Daily return correlation matrix for 15 liquid cryptocurrencies over 2022–2024; descriptive analysis rather than a portfolio-diversification guarantee.*
 
@@ -147,7 +147,7 @@ The sequential notebooks separate upstream research and backtesting from downstr
 
 Momentum was the only cross-sectional strategy with positive full-period net performance. All reversal variants and the blended strategy were unprofitable at the baseline cost. Differences in exposure and turnover affect comparability.
 
-![Historical portfolio equity across six strategies](figures/v2_report/historical_portfolio_equity_v2.png)
+![Historical portfolio equity across six strategies](figures/06_backtesting_and_validation/historical_portfolio_equity_v2.png)
 
 *Figure 3. Historical equity paths for six strategies, normalized to 100,000 USDT initial capital. The vertical dashed line marks the start of 2024 validation. The chart visualizes the same backtested strategies as the summary table.*
 
@@ -183,7 +183,7 @@ Momentum's annualized compounded return declined by **25.46 percentage points** 
 
 Momentum profitability was materially sensitive to transaction costs. Zero-cost results are a simulation scenario, not an executable frictionless benchmark.
 
-![Transaction-cost sensitivity across six strategies](figures/v2_report/transaction_cost_sensitivity_v2.png)
+![Transaction-cost sensitivity across six strategies](figures/06_backtesting_and_validation/transaction_cost_sensitivity_v2.png)
 
 *Figure 6. Transaction-cost sensitivity across all six cross-sectional strategies. The dotted vertical line marks the 20 bps baseline. Momentum is the strongest performer but becomes unprofitable under the 40 bps scenario.*
 
@@ -197,7 +197,7 @@ Momentum generated a positive full-period net return but negative 2024 validatio
 
 The moving-block bootstrap (2,000 replications, 14-day blocks) estimated a **+8.30% annualized arithmetic mean** with a 95% confidence interval of **−13.25% to +30.62%**. The Sharpe ratio estimate of **0.3634** had a 95% confidence interval of **−0.5924 to +1.2756**. Both intervals include zero. These arithmetic estimates should not be confused with the +5.87% geometric annualized compounded return.
 
-![Momentum bootstrap distributions](figures/v2_report/momentum_bootstrap_uncertainty.png)
+![Momentum bootstrap distributions](figures/06_backtesting_and_validation/momentum_bootstrap_uncertainty.png)
 
 *Figure 7. Moving-block bootstrap distributions of annualized arithmetic mean return and Sharpe ratio. Both 95% confidence intervals include zero.*
 

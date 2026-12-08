@@ -39,9 +39,9 @@ A broader universe does **not** create 50 independent observations, eliminate co
 - **Pairs trading:** BTC–ETH generated **no executed positions**; ETH–SOL produced **−8.52% cumulative net return** with only one completed episode.
 - **Statistical uncertainty:** Momentum's positive estimated BTC-adjusted alpha was not statistically significant (**HAC p ≈ 0.487**); bootstrap confidence intervals for mean return and Sharpe included zero.
 
-**Investment conclusion:** Momentum merits further investigation, but validation deterioration, transaction-cost sensitivity, statistical uncertainty, and implementation constraints do not support a robust deployable trading advantage.
+**Investment conclusion:** Momentum merits further investigation, but validation deterioration, transaction-cost sensitivity, statistical uncertainty, and implementation constraints do not support a robust deployable trading advantage. The subsequent holdout findings are discussed in Section 10.
 
-The project demonstrates a hypothesis-driven Python research and evaluation workflow, including the disciplined rejection of unsupported strategies.
+The project demonstrates a hypothesis-driven Python research and evaluation workflow, including the disciplined rejection of unsupported strategies. **The completed 2025–2026 holdout and four figures are summarized in Section 10.**
 
 ---
 
@@ -81,7 +81,21 @@ Four hypotheses were investigated:
 | Primary cost assumption | 20 bps (7 bps commission + 13 bps slippage) |
 | Annualization / risk-free rate | 365 calendar days / 0% annual risk-free rate |
 | Evaluation metrics | Cumulative and geometric annualized returns, volatility, Sharpe, Sortino, maximum drawdown, Calmar, chronological validation, BTC benchmark regressions with HAC errors, bootstrap uncertainty, cost sensitivity, and accounting checks |
-| Final holdout data period | January 2025 – December 2026 reserved and excluded |
+| Final holdout data period | January 2025 – October 2026; independently reported in Notebook 08 (see Section 10)|
+
+### Liquidity and Cross-Asset Dependence
+
+The candidate markets vary considerably in trading activity. Historical average volume provides descriptive context for the candidate universe; actual daily portfolio selection uses lagged rolling USDT quote volume and historical eligibility, not a ranking computed over the entire sample.
+
+![Historical average daily USDT trading volume](figures/v2_report/average_daily_trading_volume.png)
+
+*Figure 1. Historical average daily USDT trading volume across 50 candidate cryptocurrencies (descriptive full-period ranking; logarithmic scale).*
+
+Cryptocurrency returns also exhibit substantial common movement. For example, the historical daily return correlation is approximately 0.82 for BTC–ETH and 0.71 for BTC–SOL. Positive correlation reduces the independence of cross-sectional opportunities, but does not itself establish cointegration.
+
+![Daily return correlations across 15 liquid cryptocurrencies](figures/v2_report/daily_return_correlations.png)
+
+*Figure 2. Daily return correlation matrix for 15 liquid cryptocurrencies over 2022–2024; descriptive analysis rather than a portfolio-diversification guarantee.*
 
 ### Research Design
 
@@ -113,7 +127,7 @@ The infrastructure comprises five components:
 4. **Performance evaluation engine:** Computes net returns, compounded equity, risk, drawdowns, implementation comparisons, and cost sensitivities.
 5. **Statistical validation and reporting:** Produces BTC regressions, regime diagnostics, bootstrap confidence intervals, cointegration assessments, integrity checks, and research reports.
 
-The sequential notebooks separate upstream research and backtesting from downstream reporting; Notebook 07 consumes Notebook 06 results rather than rerunning simulations.
+The sequential notebooks separate upstream research and backtesting from downstream reporting; Notebook 07 consumes Notebook 06 results rather than rerunning simulations. Notebook 08 adds the final holdout simulation.
 
 **Engineering scope:** This is a historical research and evaluation workflow, not a live-trading or production execution system. Saved checks support internal consistency, but independent fresh-kernel end-to-end reproduction remains outstanding.
 
@@ -133,13 +147,17 @@ The sequential notebooks separate upstream research and backtesting from downstr
 
 Momentum was the only cross-sectional strategy with positive full-period net performance. All reversal variants and the blended strategy were unprofitable at the baseline cost. Differences in exposure and turnover affect comparability.
 
+![Historical portfolio equity across six strategies](figures/v2_report/historical_portfolio_equity_v2.png)
+
+*Figure 3. Historical equity paths for six strategies, normalized to 100,000 USDT initial capital. The vertical dashed line marks the start of 2024 validation. The chart visualizes the same backtested strategies as the summary table.*
+
 ![Cumulative net returns across six V2 strategies](figures/v2_report/7_8_1_cumulative_returns.png)
 
-*Figure 1. Full-period cumulative net returns across six strategies, using the validated Notebook 07 reporting output.*
+*Figure 4. Full-period cumulative net returns across six strategies, using the validated Notebook 07 reporting output.*
 
 ![Risk-adjusted performance and maximum drawdown](figures/v2_report/7_8_2_risk_and_drawdown.png)
 
-*Figure 2. Annualized Sharpe ratios and maximum drawdowns. Lower measured volatility or drawdown does not imply profitable net returns.*
+*Figure 5. Annualized Sharpe ratios and maximum drawdowns. Lower measured volatility or drawdown does not imply profitable net returns.*
 
 ### Development vs. Validation
 
@@ -148,11 +166,11 @@ Momentum was the only cross-sectional strategy with positive full-period net per
 | Annualized compounded return | +15.10% | −10.36% |
 | Sharpe ratio | +0.7341 | −0.3555 |
 
-Momentum's annualized compounded return declined by **25.46 percentage points** in 2024 validation. No cross-sectional strategy was profitable in both periods. The 2024 segment is historical chronological validation, **not** the reserved 2025–2026 final holdout.
+Momentum's annualized compounded return declined by **25.46 percentage points** in 2024 validation. No cross-sectional strategy was profitable in both periods. The 2024 segment represents historical chronological validation, **not** the separately evaluated January 2025–October 2026 holdout.
 
 ![Momentum development and validation CAGR comparison](figures/v2_report/momentum_development_vs_validation.png)
 
-*Figure 3. Development versus validation CAGR; supplemental visualization constructed from the reported Notebook 07 period summaries, not a new backtest.*
+*Figure 9. Development versus validation CAGR; supplemental visualization constructed from the reported Notebook 07 period summaries, not a new backtest.*
 
 ### Transaction-Cost Sensitivity
 
@@ -165,9 +183,9 @@ Momentum's annualized compounded return declined by **25.46 percentage points** 
 
 Momentum profitability was materially sensitive to transaction costs. Zero-cost results are a simulation scenario, not an executable frictionless benchmark.
 
-![Transaction-cost sensitivity](figures/v2_report/7_8_3_transaction_cost_sensitivity.png)
+![Transaction-cost sensitivity across six strategies](figures/v2_report/transaction_cost_sensitivity_v2.png)
 
-*Figure 4. Higher modeled trading costs materially weaken momentum's historical net performance; validated Notebook 07 output.*
+*Figure 6. Transaction-cost sensitivity across all six cross-sectional strategies. The dotted vertical line marks the 20 bps baseline. Momentum is the strongest performer but becomes unprofitable under the 40 bps scenario.*
 
 ---
 
@@ -179,9 +197,9 @@ Momentum generated a positive full-period net return but negative 2024 validatio
 
 The moving-block bootstrap (2,000 replications, 14-day blocks) estimated a **+8.30% annualized arithmetic mean** with a 95% confidence interval of **−13.25% to +30.62%**. The Sharpe ratio estimate of **0.3634** had a 95% confidence interval of **−0.5924 to +1.2756**. Both intervals include zero. These arithmetic estimates should not be confused with the +5.87% geometric annualized compounded return.
 
-![Momentum bootstrap uncertainty](figures/v2_report/7_8_4_bootstrap_confidence_intervals.png)
+![Momentum bootstrap distributions](figures/v2_report/momentum_bootstrap_uncertainty.png)
 
-*Figure 5. Bootstrap confidence intervals include zero; validated Notebook 07 output.*
+*Figure 7. Moving-block bootstrap distributions of annualized arithmetic mean return and Sharpe ratio. Both 95% confidence intervals include zero.*
 
 **Research interpretation:** Positive full-period momentum performance does not establish robust alpha, especially given the negative validation period and transaction-cost sensitivity.
 
@@ -199,7 +217,7 @@ Rolling and subperiod tests can disagree with full-sample cointegration results;
 
 ![Rolling cointegration diagnostics](figures/v2_report/rolling_cointegration_diagnostics.png)
 
-*Figure 6. Rolling cointegration and hedge-ratio diagnostics extracted from Notebook 05. These are exploratory stability diagnostics, not evidence of profitable trading.*
+*Figure 8. Rolling cointegration and hedge-ratio diagnostics extracted from Notebook 05. These are exploratory stability diagnostics, not evidence of profitable trading.*
 
 **Conditional pairs-trading results (20 bps baseline):**
 
@@ -214,7 +232,7 @@ Rolling and subperiod tests can disagree with full-sample cointegration results;
 
 ## 6. Research Workflow and Reproducibility
 
-The research is organized into seven sequential Jupyter notebooks.
+The research is organized into eight sequential Jupyter notebooks.
 
 | Notebook | Purpose |
 |---|---|
@@ -225,12 +243,13 @@ The research is organized into seven sequential Jupyter notebooks.
 | `05_strategy_development.ipynb` | Momentum, reversal, blended, and conditional pairs-trading strategy development |
 | `06_backtesting_and_validation.ipynb` | Next-open backtesting, portfolio accounting, transaction costs, and statistical validation |
 | `07_performance_evaluation_and_reporting.ipynb` | Consolidated performance analysis, research reporting, and integrity checks |
+| `08_final_holdout_evaluation.ipynb` | Frozen-strategy evaluation on the January 2025–October 2026 holdout, token migration assumptions, reporting and charts |
 
 These are the notebook names represented by the reviewed uploads; repository paths should be updated to match the final committed filenames.
 
-The reporting notebook consumes saved results from Notebook 06, separating simulation and performance calculation from presentation. Notebook 07 reports **10/10 research integrity checks passed** and validates **12 final exports** (seven CSV tables, four PNG figures, and one Markdown report).
+Notebook 07 consumes saved results from Notebook 06, separating historical simulation and performance calculation from presentation. Notebook 08 separately runs the reserved 2025–2026 holdout and exports its reporting figures. Notebook 07 reports **10/10 research integrity checks passed** and validates **12 final exports** (seven CSV tables, four PNG figures, and one Markdown report).
 
-**Reproducibility status:** The saved notebooks document completed historical research and reporting. A clean-environment, fresh-kernel, end-to-end reproduction has **not** been independently verified. The 2025–2026 final holdout remains excluded.
+**Reproducibility status:** The saved notebooks document completed historical research and reporting. A clean-environment, fresh-kernel, end-to-end reproduction has **not** been independently verified. The final holdout was subsequently evaluated in Notebook 08; its findings are reported separately in Section 10 below.
 
 ---
 
@@ -245,7 +264,7 @@ The most important limitations are:
 5. **Portfolio comparability:** Long/short, blended, and fully invested long-only implementations have different exposure and cash characteristics; direct comparisons require care.
 6. **Model and sample risk:** The retrospectively chosen 50-asset candidate set, dynamic liquidity selection, and 2022–2024 historical window may not generalize to other markets or regimes. Historical eligibility does not remove survivorship or selection bias; a BTC-only regression is not a comprehensive factor model.
 7. **Research reproducibility:** Saved checks support internal consistency, but clean-environment, fresh-kernel reproduction remains outstanding.
-8. **Final validation:** The reserved 2025–2026 holdout has not been evaluated, and no live performance is claimed.
+8. **Final holdout implementation:** The January 2025–October 2026 holdout was evaluated once in Notebook 08 under frozen strategy settings; its synthetic migration assumptions and implementation constraints limit real-world interpretation. No live performance is claimed.
 
 These limitations guide further research and prevent premature claims of deployment readiness.
 
@@ -253,7 +272,7 @@ These limitations guide further research and prevent premature claims of deploym
 
 ## 8. Future Research
 
-Future research will build on Version 2's expanded cross-sectional evidence, negative 2024 momentum validation, and reversal and pairs-trading limitations. The following extensions are proposed; they have **not** been implemented or validated as part of Version 2.
+Future research will build on Version 2's expanded cross-sectional evidence, negative 2024 momentum validation, and reversal and pairs-trading limitations. The following extensions are proposed; they have **not** been implemented or validated as part of the completed research. The 2025–2026 holdout in Notebook 08 is a separate completed evaluation, not one of these extensions.
 
 ### 8.1 Ensemble Machine Learning
 
@@ -275,13 +294,119 @@ The historical data, feature, portfolio simulation, and validation workflow may 
 
 ---
 
-## 9. Research Conclusion
+## 9. Historical Research Conclusion
 
 The principal finding is that **historical strategy performance must be evaluated jointly with transaction costs, statistical uncertainty, portfolio construction, and implementation feasibility**.
 
 Momentum emerged as the strongest relative long/short candidate, while reversal, the blended strategy, and tested static or conditional pairs-trading approaches did not provide sufficient evidence to justify deployment under the evaluated specifications.
 
-Version 2 broadened the cross-sectional opportunity set and evaluated volume-conditioned reversal and alternative implementations, but it did not establish a robust trading edge. The next research stage is to establish stronger validation and reproducibility before considering more complex predictive models or additional markets.
+Version 2 broadened the cross-sectional opportunity set and evaluated volume-conditioned reversal and alternative implementations, but it did not establish a robust trading edge. Notebook 08 subsequently evaluated the frozen strategies on the 2025–2026 holdout (Section 10). The next research stage is to verify implementation assumptions, cost sensitivity, and reproducibility before considering more complex predictive models or additional markets.
+
+---
+
+## 10. Final Out-of-Sample Holdout Evaluation (2025–2026)
+
+### 10.1 Objective and Method
+
+Notebook 08 evaluates the **six previously specified cross-sectional strategies** on unseen Binance daily data from **January 1, 2025 through October 31, 2026**. This is a separate evaluation from the 2022–2024 historical development and validation analysis; conditional pairs trading is **not** part of this six-strategy holdout comparison.
+
+The study starts with 50 candidate cryptocurrency markets, but the cleaned holdout data contain **31,191 observations across 49 symbols**. The original dynamic selection method uses at least 180 days of historical availability and lagged 30-day quote volume to choose up to 40 eligible assets daily. It carries pre-2025 price history forward solely for rolling-feature warmup. Six frozen target portfolios are evaluated using next-day opening prices, **20 bps costs per executed notional** (7 bps commission and 13 bps slippage), a 0% risk-free rate, and 365-day annualization. The simulation starts with **100,000 USDT** per strategy and records **668 daily returns** per strategy. No parameters were reoptimized after observing the holdout results.
+
+### Implementation Consistency
+
+The holdout evaluation used the previously selected strategy parameters. A subsequent implementation audit identified a difference in the reversal volume-reference calculation between the historical and holdout notebooks.
+
+The original holdout results have been preserved without modification. The impact of this difference remains subject to a separately documented implementation sensitivity analysis.
+
+### 10.2 Holdout Performance
+
+| Strategy | Cumulative net return | Annualized net return | Sharpe | Maximum drawdown | Average daily turnover |
+|---|---:|---:|---:|---:|---:|
+| Momentum | **+43.86%** | **+21.98%** | **+0.706** | −30.43% | 30.29% |
+| Blended | −26.01% | −15.18% | −0.701 | −41.49% | 42.38% |
+| Reversal baseline | −96.52% | −84.05% | −4.489 | −97.12% | 140.87% |
+| Reversal conditioned | −87.79% | −68.30% | −6.040 | −87.96% | 140.25% |
+| Reversal smoothed | −76.03% | −54.19% | −3.981 | −76.15% | 82.38% |
+| Reversal rebalance | −53.35% | −34.08% | −2.125 | −55.25% | 49.79% |
+
+*Returns are hypothetical net simulation results, not live trading returns. The holdout cumulative return covers approximately 22 months and must not be compared directly with a one-year cumulative return as though the periods were equal.*
+
+**Interpretation.** Momentum was the only strategy with a positive net holdout result. It increased the simulated 100,000 USDT starting portfolio to approximately **143,856 USDT**, although its **30.43% maximum drawdown** shows material downside risk. Every reversal specification lost money, and combining momentum with reversal did not improve the net result. These findings support continued *research* on momentum, not a claim of robust alpha or a deployable strategy.
+
+### 10.3 Missing Securities and Token-Migration Treatment
+
+The holdout presented two distinct availability problems. First, **MATICUSDT was absent from the downloaded holdout dataset**, leaving 49 rather than 50 original candidate symbols. The daily eligibility screen selected only assets with the required historical and liquidity data; the missing symbol was **not given invented prices** or assumed continuously tradable.
+
+Second, the next-day execution-price checks identified three **original-token migrations** requiring explicit handling. Notebook 08 collected and validated replacement-token price histories and used the following **synthetic research accounting policy**:
+
+| Original market | Replacement market | First replacement date | Assumed conversion | Trading suspension |
+|---|---|---|---|---|
+| FTMUSDT | SUSDT | 2025-01-16 | 1 FTM → 1 S | Jan 14–15, 2025 (2 days) |
+| EOSUSDT | AUSDT | 2025-05-28 | 1 EOS → 1 A | May 27, 2025 (1 day) |
+| MKRUSDT | SKYUSDT | 2025-09-17 | 1 MKR → 24,000 SKY | Sep 16, 2025 (1 day) |
+
+During each suspension window, the backtest **suspended all portfolio rebalancing**, including unrelated assets, and marked affected original-token holdings at their **last available original opening price**. Once replacement prices began, it valued the original-token accounting position using **replacement opening price × assumed conversion ratio**. The frozen signal definitions and target weights were not changed in response to these migrations. The backtest recorded **four suspended calendar days per strategy**, and its programmed portfolio accounting assertions passed.
+
+**Important limitation:** This is a valuation and simulation convention, **not evidence that a real exchange would automatically convert, close, borrow, or settle the simulated positions at these prices**. In particular, the treatment of short positions, conversion timing, and executable liquidity was not independently verified. Carrying the last price during a halt can understate market risk, and suspending the whole portfolio is a conservative operational simplification rather than a reconstruction of actual exchange mechanics. The holdout results are conditional on these assumptions.
+
+### 10.4 Comparison With Historical Research
+
+The historical 2022–2024 research and the 2025–2026 holdout both ranked momentum above the tested reversal and blended approaches. The annual Sharpe comparison shows momentum positive in 2022 and 2024, slightly negative in 2023, and positive over the combined 2025–2026 holdout. The blend and baseline reversal have negative Sharpe ratios in each displayed period.
+
+**Comparison caveat:** The 2025–2026 Sharpe is computed over a combined period rather than one calendar year. Historical `net_base` costs and the mapping of historical `reversal` to the holdout `reversal_baseline` still require verification against the earlier notebooks. Therefore, the comparison is **directional and provisional**, not yet a fully audited like-for-like performance attribution. The reserved holdout does not erase the earlier evidence of weak statistical significance and cost sensitivity.
+
+**Historical Comparison Disclosure:** The historical and holdout evaluations use the same nominal transaction-cost assumption of 20 basis points per executed notional.
+
+However, differences in reversal signal construction and token-migration accounting limit direct comparability across the evaluation periods. Consequently, the historical-versus-holdout comparisons should be interpreted as directional rather than fully reconciled, like-for-like performance comparisons.
+
+### 10.5 Recommendations and Research Limitations
+
+**Research recommendation:** Retain momentum as the principal candidate for further validation; do not advance the tested reversal or blended specifications to deployment based on these results. Before any practical implementation, verify realistic borrowing and short-sale feasibility, transaction costs and market impact, migration and delisting mechanics, market exposure, and whether the positive momentum result survives independent risk-adjusted tests. The historical 40 bps scenario already showed momentum cost sensitivity, but the same holdout sensitivity test has **not** been established by these four charts.
+
+Key limitations include retrospective candidate selection and survivorship bias, synthetic token conversions and suspended-day marks, hypothetical dollar-neutral short exposure on spot-market data, unmodeled financing and market impact, uneven market regimes, and incomplete independent end-to-end reproducibility. Accounting checks confirm internal consistency under the programmed assumptions, not executable profits or statistically significant alpha.
+
+### Implementation Audit Disclosure
+
+The reported holdout results are internally consistent under the implemented portfolio-accounting rules. However, the holdout evaluation has not yet been independently reproduced using a fully reconciled historical and holdout implementation.
+
+The identified reversal volume-reference discrepancy affects the interpretation of the reversal and blended strategies. The momentum signal definition remains consistent with the original research, although its reported performance remains subject to the documented execution and token-migration assumptions.
+
+Any subsequent implementation corrections or sensitivity analyses will be reported separately from the original holdout results to preserve research transparency and avoid retrospective strategy optimization.
+
+### 10.6 Future Research Steps
+
+1. **Audit comparability:** verify the historical `net_base` cost definition and reversal mapping; reconcile all historical-versus-holdout metrics and source files.
+2. **Stress-test implementation:** evaluate holdout transaction-cost sensitivity, borrow and financing assumptions, alternative migration policies, and delisting/missing-price scenarios without tuning the frozen holdout results.
+3. **Investigate momentum robustness:** analyze market and volatility regimes, benchmark/factor-adjusted returns, turnover, drawdowns, and uncertainty; treat any new model changes as a separate research iteration requiring fresh validation.
+4. **Reproduce and document:** rerun the full workflow from a clean environment, confirm saved CSV and PNG outputs, and document code version and data provenance.
+
+### 10.7 Holdout Figures and Discussion
+
+#### Figure 10 — Historical vs. Holdout Net Sharpe Ratio
+
+![Historical versus holdout Sharpe ratios](figures/08_final_holdout_evaluation/historical_holdout_sharpe_comparison.png)
+
+*Momentum is the only strategy with positive Sharpe in multiple displayed periods, including the combined holdout. The blend and baseline reversal remain negative. The holdout bar spans 2025–2026, unlike the individual historical calendar years; historical strategy and cost equivalence remains provisional.*
+
+#### Figure 11 — Holdout Annualized Net Return
+
+![Holdout annualized net returns](figures/08_final_holdout_evaluation/holdout_annualized_returns.png)
+
+*Momentum returned approximately +22.0% annualized net, while the blend returned −15.2% and the four reversal variants ranged from −34.1% to −84.0%. These are compounded annualized returns, not the total return over the holdout.*
+
+#### Figure 12 — Holdout Average Daily Turnover
+
+![Holdout average daily turnover](figures/08_final_holdout_evaluation/holdout_daily_turnover.png)
+
+*Momentum averaged 30.3% daily turnover, versus roughly 140% for baseline and volume-conditioned reversal. The very high trading intensity of the latter strategies creates substantial exposure to transaction costs. Turnover is executed notional divided by portfolio equity and can exceed 100%.*
+
+#### Figure 13 — Holdout Net Equity by Strategy
+
+![Holdout net equity curves](figures/08_final_holdout_evaluation/holdout_net_equity_curves.png)
+
+*Equity is normalized by initial capital (1.0 = 100,000 USDT). Momentum finished around 1.44× starting capital, after periods of substantial fluctuation. The blend finished around 0.74×; baseline reversal declined to approximately 0.035×. The chart emphasizes both the timing of outcomes and the substantial drawdowns that headline annualized returns alone conceal.*
+
+**Overall holdout conclusion:** The frozen 2025–2026 evaluation strengthens the *relative* evidence favoring momentum over the tested reversal and blended rules. Still, it does not demonstrate a stable, statistically significant, or executable trading edge. Missing-security and token-migration assumptions are material to interpretation and should be independently tested before any deployment claim.
 
 ---
 
@@ -301,3 +426,5 @@ The following is the project's initial foundational and cryptocurrency research 
 10. **Gatev, E., Goetzmann, W. N., & Rouwenhorst, K. G. (2006).** [Pairs Trading: Performance of a Relative-Value Arbitrage Rule](https://doi.org/10.1093/rfs/hhj020). *The Review of Financial Studies*. — Foundational pairs-trading methodology.
 
 *Independent quantitative investment research. Historical simulated results are not evidence of future profitability. For research and educational purposes only.*
+
+---
